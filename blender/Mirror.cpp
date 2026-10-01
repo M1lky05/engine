@@ -1,0 +1,49 @@
+#include <glad/glad.h>
+#include <glm/gtc/type_ptr.hpp>
+#include "Camera.h"
+#include "Renderer.h"
+#include "Shader.h"
+
+#include <glm/glm.hpp>
+#include <GLFW/glfw3.h>
+unsigned int fbo,rbo;
+unsigned int texture;
+
+glm::mat4 projectionMirror;
+glm::mat4 mirrorView;
+glm::vec3 origin;
+
+void mirrorSetup() {
+	glGenFramebuffers(1, &fbo);
+	glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+	glGenTextures(1, &texture);
+	glBindTexture(GL_TEXTURE_2D, texture);
+	glGenRenderbuffers(1, &rbo);
+	glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+	glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, 800,600);
+	glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);
+
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 800, 600, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+
+	origin = glm::vec3(0, 0, 0);
+	projectionMirror = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 500.0f);
+
+	mirrorView = glm::lookAt(susblud, origin, cameraUp);
+
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+}
+void mirrorLoop() {
+		glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(mirrorView));
+		glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projectionMirror));
+
+
+
+}

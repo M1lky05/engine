@@ -1,0 +1,62 @@
+#include "MeshLoader.h"
+#include "Mesh.h"
+#include "Texture.h"
+#include <iostream>
+#include <string>
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
+
+#define TINYOBJLOADER_IMPLEMENTATION
+#include "tiny_obj_loader.h"
+
+void loadOBJ(const std::string& name, const char* path, const char* texPath, const char* texPath1 ) {
+    tinyobj::attrib_t attrib;
+    std::vector<tinyobj::shape_t> shapes;
+    std::vector<tinyobj::material_t> materials;
+    std::string warn, err;
+
+    if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &err, path)) {
+        std::cout << "Failed to load " << path << ": " << err << std::endl;
+        return;
+    }
+
+    std::vector<float> vertices;
+    std::vector<unsigned int> indices;
+
+    for (const auto& shape : shapes) {
+        for (const auto& idx : shape.mesh.indices) {
+            // position: 3 floats
+            vertices.push_back(attrib.vertices[3 * idx.vertex_index + 0]);
+            vertices.push_back(attrib.vertices[3 * idx.vertex_index + 1]);
+            vertices.push_back(attrib.vertices[3 * idx.vertex_index + 2]);
+
+            if (idx.normal_index >= 0) {
+                vertices.push_back(attrib.normals[3 * idx.normal_index + 0]);
+                vertices.push_back(attrib.normals[3 * idx.normal_index + 1]);
+                vertices.push_back(attrib.normals[3 * idx.normal_index + 2]);
+            }
+            else {
+                vertices.push_back(0.0f);
+                vertices.push_back(1.0f);
+                vertices.push_back(0.0f);
+            }      
+            if (idx.texcoord_index >= 0) {
+                vertices.push_back(attrib.texcoords[2 * idx.texcoord_index + 0]);
+                vertices.push_back(attrib.texcoords[2 * idx.texcoord_index + 1]);
+            }
+            else {
+                vertices.push_back(0.0f);
+                vertices.push_back(0.0f);
+            }
+
+            indices.push_back((unsigned int)indices.size());
+        }
+
+    }
+
+    Mesh m = uploadMesh(vertices, indices);
+    m.textureID = texPath ? loadTexture(texPath) : whiteTexture;
+    m.specID = texPath1 ? loadTexture(texPath1) : whiteTexture;
+    meshCache[name] = m;
+}

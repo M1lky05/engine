@@ -1,0 +1,27 @@
+#pragma once
+#include <glm/glm.hpp>
+#include <string>
+#include <vector>
+#include "Setup.h"
+struct SceneObject {
+    std::string meshName;
+    glm::vec3 position;
+    float rotationY;
+    glm::vec3 scale;
+    glm::vec3 tint;
+    float specularStrength;
+    bool outlined;
+};
+struct LightObj {
+    glm::vec3 position;
+    glm::vec3 colour;
+    float strength;
+    int lightType;
+};
+
+extern std::vector<SceneObject> scene;
+extern std::vector<LightObj> lights;
+
+
+void loadScene();
+void sceneLoop();

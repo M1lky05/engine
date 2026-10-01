@@ -1,0 +1,82 @@
+#include "Scene.h"
+#include "Camera.h"
+#include "Backdrop.h"
+#include "Setup.h"
+#include <fstream>
+#include <iostream>
+#include "json.hpp"
+using json = nlohmann::json;
+
+//struct SceneObject {
+//    std::string meshName;
+//    glm::vec3 position;
+//    float rotationY;
+//    glm::vec3 scale;
+//    glm::vec3 tint;b
+// reflectivity
+// bool outlined;
+//};
+
+//struct LightObj {
+//    glm::vec3 position;
+//    glm::vec3 colour;
+//    float strength;
+//    int lightType;
+//};
+std::vector<SceneObject> scene;
+std::vector<LightObj> lights;
+
+void loadScene() {
+
+    std::ifstream file("level.json");
+    if (!file) {
+        std::cout << "Couldn't open level.json" << std::endl;
+        return;
+    }
+    json data = json::parse(file);
+
+    for (const auto& objects : data["objects"]) {
+        std::string name = objects["mesh"];
+        glm::vec3 position = glm::vec3(objects["position"][0], objects["position"][1], objects["position"][2]);
+        float rotation = objects["rotationY"];
+        glm::vec3 scale = glm::vec3(objects["scale"][0], objects["scale"][1], objects["scale"][2]);
+        glm::vec3 tint = glm::vec3(objects["tint"][0], objects["tint"][1], objects["tint"][2]);
+        float reflect = objects["specular"];
+        bool outline = objects["outlined"];
+
+        scene.push_back({ name, position, rotation, scale, tint, reflect, outline });
+    }
+    for (const auto& l : data["lights"]) {
+         glm::vec3 position = glm::vec3(l["position"][0], l["position"][1], l["position"][2]);
+         glm::vec3 colour = glm::vec3(l["colour"][0], l["colour"][1], l["colour"][2]);
+         float strength = l["strength"];
+         int lightType = l["type"];
+
+         lights.push_back({ position, colour, strength, lightType });
+
+    }
+
+}
+//std::vector<SceneObject> scene = {
+//
+//
+//
+//    { "cube", glm::vec3(-3, 0, 0),  0.0f, glm::vec3(1.0f), glm::vec3(0.8f, 0.3f, 0.3f), 1.0f, false },
+//    { "floor", glm::vec3(0, -1, 0), 30.0f, glm::vec3(1.0f), glm::vec3(1.0f, 1.0f, 1.0f), 0.0f, false },
+//    { "cube", glm::vec3(3, 0, 0), 60.0f, glm::vec3(1.0f), glm::vec3(0.3f, 0.3f, 0.8f), 0.00f, false },
+//    { "person", glm::vec3(10, -0.85, 13), 60.0f, glm::vec3(0.25f), glm::vec3(1.0f, 1.0f, 1.0f),0.00f, false },
+//    { "light", glm::vec3(10, 10, 10), 60.0f, glm::vec3(0.25f), glm::vec3(1.0f, 0.8f, 0.8f),0.0f, false },
+//    { "blud", glm::vec3(0,1,-10), 60.0f, glm::vec3(2.0f), glm::vec3(1.0f, 0.8f, 0.8f),0.0f, false },
+//    { "bube", glm::vec3(5,1,5), 60.0f, glm::vec3(1.0f), glm::vec3(1.0f, 0.8f, 0.8f),10.0f, false },
+//    { "backdrop", glm::vec3(0,0.1,0), 0.0f, glm::vec3(1.0f), glm::vec3(1.0f, 0.8f, 0.8f),0.0f, false },
+//    { "moon", glm::vec3(0,0.0,0), 0.0f, glm::vec3(1.0f), glm::vec3(1.0f, 0.8f, 0.8f),0.0f, false },
+//
+//
+//};
+//std::vector<LightObj> lights = {
+//    {glm::vec3(cameraPos), glm::vec3(1.0f, 0.55f, 0.2f), 10.0f, 1},
+//    {glm::vec3(0.0f, 1.0f, 0.0f), glm::vec3(0.6f, 0.7f, 1.0f), 0.1f, 3},
+//    {glm::vec3(cameraPos), glm::vec3(1.0f, 1.0f, 1.0f), 0.01f, 2},
+//
+//};
+

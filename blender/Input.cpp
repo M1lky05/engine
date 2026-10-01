@@ -1,0 +1,64 @@
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include "Input.h"
+#include <iostream>
+#include "Window.h"
+#include "Pause.h"
+#include "Scene.h"
+#include "Camera.h"
+
+bool sun = false;
+bool lantern = true;
+bool flash = true;
+
+void Input() {
+	
+    static bool spaceWasDown = false;
+
+    bool spaceIsDown = glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS;
+    if (spaceIsDown && !spaceWasDown) {
+        paused = !paused;
+        if (paused) {
+            glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+        }
+        else {
+            glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+            firstMouse = true;
+        }
+    }
+    spaceWasDown = spaceIsDown;
+
+    static bool eWasDown = false;
+
+    bool eIsDown = glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS;
+    if (eIsDown && !eWasDown) {
+        sun = !sun;
+    }
+    eWasDown = eIsDown;
+
+
+    static bool tWasDown = false;
+    bool tIsDown = glfwGetKey(window, GLFW_KEY_T) == GLFW_PRESS;
+    if (tIsDown && !tWasDown) {
+        lantern = !lantern;
+    }
+    tWasDown = tIsDown;
+    lantern == false ? lights[0].strength = 10.0f : lights[0].strength = 0.0f;
+
+    static bool fWasDown = false;
+    bool fIsDown = glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS;
+    if (fIsDown && !fWasDown) {
+        flash = !flash;
+    }
+    fWasDown = fIsDown;
+    flash == false ? lights[2].strength = 3.0f : lights[2].strength = 0.0f;
+
+    static bool lWasDown = false;
+    bool lIsDown = glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS;
+    if (lIsDown && !lWasDown) {
+        scene.clear();
+        lights.clear();
+        loadScene();
+    }
+    lWasDown = lIsDown;
+}

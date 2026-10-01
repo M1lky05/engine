@@ -1,0 +1,162 @@
+#include <glad/glad.h>
+#include <glm/gtc/type_ptr.hpp>
+
+#include <glm/glm.hpp>
+#include <GLFW/glfw3.h>
+#include <iostream>
+#include "Shader.h"
+#include "Camera.h"
+
+
+const char* vertSrc = "#version 330 core\n"
+"layout(location = 0) in vec3 aPos;\n"
+"layout(location = 1) in vec3 aNormal;\n"
+"layout(location = 2) in vec2 texCoord;\n"
+"out vec3 fragNormal;\n"
+"out vec2 texCoords;\n"
+"out vec3 FragPos;\n"
+"uniform mat4 model;\n"
+"uniform mat4 view;\n"
+"uniform mat4 projection;\n"
+"void main()\n"
+"{\n"
+"    gl_Position = projection * view * model * vec4(aPos, 1.0);\n"
+"    fragNormal = mat3(model) * aNormal;\n"
+"    texCoords = texCoord;\n"
+"    FragPos = vec3(model * vec4(aPos, 1.0));\n"
+"}\0";
+
+const char* fragSrc = "#version 330 core\n"
+"in vec3 fragNormal;\n"
+"in vec2 texCoords;\n"
+"in vec3 FragPos;\n"
+"out vec4 FragColor;\n"
+"uniform sampler2D diffuseMap;\n"
+"uniform sampler2D specMap;\n"
+"uniform vec3 viewPos;\n"
+"uniform vec3 lightPos[10];\n"
+"uniform vec3 lightColour[10];\n"
+"uniform vec3 direction[10];\n"
+"uniform float cutOff[10];\n"
+"uniform float outcutOff[10];\n"
+"uniform int lightType[10];\n"
+"uniform float ambient;\n"
+"uniform int lightCount;\n"
+"uniform int meep;\n"
+"uniform vec3 tint;\n"
+"uniform float specStrength;\n"
+"void main()\n"
+"{\n"
+"    vec3 norm = normalize(fragNormal);\n"
+"    vec3 viewDir = normalize(viewPos - FragPos);\n"
+"    vec3 lighting = vec3(0.0);\n"
+"    float specMask = texture(specMap, texCoords * meep).r;\n"
+"    for (int i = 0; i < lightCount; i++)\n"
+"    {\n"
+"        vec3 light = lightPos[i] - FragPos;\n"
+"        float lightDist = length(light);\n"
+"        vec3 lightDir = light / lightDist;\n"
+"        float lightAtten = 1.0;\n"
+"        if (lightType[i] == 1)\n"
+"        {\n"
+"            lightAtten = 1.0 / (1.0 + 0.7 * lightDist + 2.0 * lightDist * lightDist);\n"
+"        }\n"
+"        if (lightType[i] == 3)\n"
+"        {\n"
+"            lightDir = normalize(lightPos[i]);\n"
+"        }\n"
+"        float intensity = 1.0;\n"
+"        if (lightType[i] == 2)\n"
+"        {\n"
+"            float theta = dot(lightDir, normalize(-direction[i]));\n"
+"            float epsilon = cutOff[i] - outcutOff[i];\n"
+"            intensity = clamp((theta - outcutOff[i]) / epsilon, 0.0, 1.0);\n"
+"        }\n"
+"        vec3 halfway = normalize(lightDir + viewDir);\n"
+"        float lit = max(dot(norm, lightDir), 0.0);\n"
+"        float spec = pow(max(dot(norm, halfway), 0.0), 32.0);\n"
+"        lighting += lightColour[i] * (0.7 * lit + specStrength * spec * specMask) * lightAtten * intensity;\n"
+"    }\n"
+"    vec3 texColour = texture(diffuseMap, texCoords * meep).rgb;\n"
+"    vec3 colour = texColour * tint * (ambient + lighting);\n"
+"    FragColor = vec4(colour, 1.0);\n"
+"}\0";
+
+glm::mat4 projection;
+unsigned int shaderProgram;
+int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient;
+int viewPos;
+int specStrength;
+int lightPosLoc[10], lightColourLoc[10], lightCountLoc, lightTypeLoc[10], meep;
+
+
+void checkShader(unsigned int shader, const char* label) {
+    int ok;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);
+    if (!ok) {
+        char log[1024];
+        glGetShaderInfoLog(shader, 1024, NULL, log);
+        std::cout << label << " compile failed:\n" << log << std::endl;
+    }
+}
+
+static void checkProgram(unsigned int program) {
+    int ok;
+    glGetProgramiv(program, GL_LINK_STATUS, &ok);
+    if (!ok) {
+        char log[1024];
+        glGetProgramInfoLog(program, 1024, NULL, log);
+        std::cout << "Link failed:\n" << log << std::endl;
+    }
+}
+
+void buildShaderProgram() {
+    unsigned int vs = glCreateShader(GL_VERTEX_SHADER);
+    glShaderSource(vs, 1, &vertSrc, NULL);
+    glCompileShader(vs);
+    checkShader(vs, "Vertex");
+
+    unsigned int fs = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(fs, 1, &fragSrc, NULL);
+    glCompileShader(fs);
+    checkShader(fs, "Fragment");
+
+    shaderProgram = glCreateProgram();
+    glAttachShader(shaderProgram, vs);
+    glAttachShader(shaderProgram, fs);
+    glLinkProgram(shaderProgram);
+    checkProgram(shaderProgram);
+
+    glDeleteShader(vs);
+    glDeleteShader(fs);
+
+    modelLoc = glGetUniformLocation(shaderProgram, "model");
+    viewLoc = glGetUniformLocation(shaderProgram, "view");
+    projLoc = glGetUniformLocation(shaderProgram, "projection");
+    tintLoc = glGetUniformLocation(shaderProgram, "tint");
+    diffuseLoc = glGetUniformLocation(shaderProgram, "diffuseMap");
+    viewPos = glGetUniformLocation(shaderProgram, "viewPos");
+    specStrength = glGetUniformLocation(shaderProgram, "specStrength");
+    meep = glGetUniformLocation(shaderProgram, "meep");
+    specMap = glGetUniformLocation(shaderProgram, "specMap");
+    ambient = glGetUniformLocation(shaderProgram, "ambient");
+
+    for (int i = 0; i < 10; i++) {
+        char name[32];
+        sprintf_s(name, "lightPos[%d]", i);
+        lightPosLoc[i] = glGetUniformLocation(shaderProgram, name);
+        sprintf_s(name, "lightColour[%d]", i);
+        lightColourLoc[i] = glGetUniformLocation(shaderProgram, name);
+        sprintf_s(name, "lightType[%d]", i);
+        lightTypeLoc[i] = glGetUniformLocation(shaderProgram, name);
+        sprintf_s(name, "direction[%d]", i);
+        directionT[i] = glGetUniformLocation(shaderProgram, name);
+        sprintf_s(name, "cutOff[%d]", i);
+        cutOff[i] = glGetUniformLocation(shaderProgram, name);
+        sprintf_s(name, "outcutOff[%d]", i);
+        outcutOff[i] = glGetUniformLocation(shaderProgram, name);
+    }
+    lightCountLoc = glGetUniformLocation(shaderProgram, "lightCount");
+
+    projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 500.0f);
+}

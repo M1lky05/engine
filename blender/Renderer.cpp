@@ -1,0 +1,156 @@
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include "Renderer.h"
+#include "Shader.h"
+#include "Scene.h"
+#include "Mesh.h"
+#include "Camera.h"
+#include "Pause.h"
+#include <algorithm>
+#include "Input.h"
+#include "SkyBox.h"
+#include "StencilTesting.h"
+#include "Backdrop.h"
+#include "Window.h"
+#include <iostream>
+#include "json.hpp"
+#include "Mirror.h"
+#include "MainScene.h"
+
+glm::vec3 susblud;
+void Renderer(GLFWwindow* window) {
+    timeStart = glfwGetTime();
+
+    if (glfwGetKey(window, GLFW_KEY_B) == GLFW_PRESS)
+        glfwSetWindowShouldClose(window, true);
+
+    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+
+    updateCamera();
+    double angle = moonR();
+
+    // --- one program for the whole scene -------------------------
+    glUseProgram(shaderProgram);
+
+    // set once per frame, not per object
+    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+    glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
+
+    int count = (int)lights.size();
+    lights[0].position = cameraPos;
+    lights[2].position = cameraPos;
+    glm::vec3 heheheha = glm::vec3(0.0, moonY, moonZ);
+    lights[1].position = glm::normalize(heheheha);
+
+    if (count > 10) count = 10;
+    float moonUp = std::max(lights[1].position.y, 0.0f);
+    lights[1].strength = sun ? 1.0f * moonUp : 0.0f;
+    glUniform1f(ambient, sun ? 0.1f * moonUp : 0.0f);
+
+
+    glUniform1i(lightCountLoc, count);
+
+    for (size_t i{}; i < lights.size(); ++i) {
+        glUniform3fv(lightPosLoc[i], 1, glm::value_ptr(lights[i].position));
+        glUniform3fv(lightColourLoc[i], 1, glm::value_ptr(lights[i].colour * lights[i].strength));
+        glUniform1i(lightTypeLoc[i], lights[i].lightType);
+        glUniform3fv(directionT[i], 1, glm::value_ptr(cameraFront));
+        glUniform1f(cutOff[i], glm::cos(glm::radians(15.5f)));
+        glUniform1f(outcutOff[i], glm::cos(glm::radians(17.5f)));
+
+
+    }
+    for (SceneObject& obj : scene) {
+        sceneLoop(obj);
+    }
+
+
+
+
+    glStencilFunc(GL_NOTEQUAL, 1, 0xFF);
+    glStencilMask(0x00);
+    glDepthFunc(GL_ALWAYS);
+
+    glUseProgram(outlineProgram);
+    glUniformMatrix4fv(outlineVLoc, 1, GL_FALSE, glm::value_ptr(view));
+    glUniformMatrix4fv(outlinePLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    glUniform3f(outlineCLoc, 0.0f, 1.0f, 0.0f);
+
+    for (SceneObject& obj : scene) {
+
+        if (!obj.outlined) continue;
+
+        glm::mat4 model = glm::mat4(1.0f);
+        model = glm::translate(model, obj.position);
+        model = glm::rotate(model, glm::radians(obj.rotationY), glm::vec3(0, 1, 0));
+        model = glm::scale(model, obj.scale * 1.05f);
+
+        glUniformMatrix4fv(outlineMLoc, 1, GL_FALSE, glm::value_ptr(model));
+
+        Mesh& mesh = meshCache[obj.meshName];
+        glBindVertexArray(mesh.vao);
+        glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, 0);
+
+
+    }
+
+    glStencilMask(0xFF);
+    glStencilFunc(GL_ALWAYS, 1, 0xFF);
+    glDepthFunc(GL_LESS);
+
+
+    skyLoop();
+
+    glUseProgram(backdropProgram);
+    glUniformMatrix4fv(backV, 1, GL_FALSE, glm::value_ptr(view));
+    glUniformMatrix4fv(backP, 1, GL_FALSE, glm::value_ptr(projection));
+
+    for (SceneObject& obj : scene) {
+        if (obj.meshName != "backdrop" && obj.meshName != "moon") continue;
+        backDropLoop(obj);
+    }
+    glUseProgram(shaderProgram);
+
+    for (SceneObject& obj : scene) {
+        if (obj.meshName != "mirror") continue;
+
+        susblud = obj.position;
+        mirrorView = glm::lookAt(susblud, origin, cameraUp);
+
+        mirrorLoop();
+
+        for (SceneObject& obj : scene) {
+            if (obj.meshName == "mirror") continue;
+            if (obj.meshName != "backdrop" && obj.meshName != "moon") backDropLoop(obj);
+            sceneLoop(obj);
+        }
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+        glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
+        glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
+
+        glm::mat4 model = glm::mat4(1.0f);
+        model = glm::translate(model, obj.position);
+        model = glm::rotate(model, glm::radians(obj.rotationY), glm::vec3(0, 1, 0));
+        model = glm::scale(model, obj.scale);
+        Mesh& mesh = meshCache[obj.meshName];
+
+        glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+        glUniform3fv(tintLoc, 1, glm::value_ptr(obj.tint));
+        glUniform3fv(viewPos, 1, glm::value_ptr(obj.position));
+        glUniform1f(specStrength, obj.specularStrength);
+
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, texture);
+
+        glBindVertexArray(mesh.vao);
+        glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, 0);
+    }
+
+}
