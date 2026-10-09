@@ -2,7 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>D:\Desktop\projects\blender\x64\Debug\blender.exe</FullPath>
+      <FullPath>D:\Desktop\projects\engine\blender\x64\Debug\blender.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

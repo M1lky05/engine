@@ -10,14 +10,18 @@
 #define TINYOBJLOADER_IMPLEMENTATION
 #include "tiny_obj_loader.h"
 
+std::string s = "items/";
+
 void loadOBJ(const std::string& name, const char* path, const char* texPath, const char* texPath1 ) {
     tinyobj::attrib_t attrib;
     std::vector<tinyobj::shape_t> shapes;
     std::vector<tinyobj::material_t> materials;
     std::string warn, err;
 
-    if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &err, path)) {
-        std::cout << "Failed to load " << path << ": " << err << std::endl;
+    std::string fullPath = s + path;
+
+    if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &err, fullPath.c_str())) {
+        std::cout << "Failed to load " << fullPath.c_str() << ": " << err << std::endl;
         return;
     }
 
@@ -56,7 +60,7 @@ void loadOBJ(const std::string& name, const char* path, const char* texPath, con
     }
 
     Mesh m = uploadMesh(vertices, indices);
-    m.textureID = texPath ? loadTexture(texPath) : whiteTexture;
-    m.specID = texPath1 ? loadTexture(texPath1) : whiteTexture;
+    m.textureID = texPath ? loadTexture((s + texPath).c_str()) : whiteTexture;
+    m.specID = texPath1 ? loadTexture((s + texPath1).c_str()) : whiteTexture;
     meshCache[name] = m;
 }

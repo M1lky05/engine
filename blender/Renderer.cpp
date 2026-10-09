@@ -33,11 +33,10 @@ void Renderer(GLFWwindow* window) {
 
     updateCamera();
     double angle = moonR();
+    double angle1 = mirrorRotation();
 
-    // --- one program for the whole scene -------------------------
     glUseProgram(shaderProgram);
 
-    // set once per frame, not per object
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
     glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
     glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
@@ -112,10 +111,11 @@ void Renderer(GLFWwindow* window) {
     glUniformMatrix4fv(backP, 1, GL_FALSE, glm::value_ptr(projection));
 
     for (SceneObject& obj : scene) {
-        if (obj.meshName != "backdrop" && obj.meshName != "moon") continue;
-        backDropLoop(obj);
+        if (obj.meshName == "backdrop" || obj.meshName == "moon") { backDropLoop(obj); continue; }
+        continue;
     }
-    glUseProgram(shaderProgram);
+
+
 
     for (SceneObject& obj : scene) {
         if (obj.meshName != "mirror") continue;
@@ -124,27 +124,40 @@ void Renderer(GLFWwindow* window) {
         mirrorView = glm::lookAt(susblud, origin, cameraUp);
 
         mirrorLoop();
+        glUseProgram(shaderProgram);
+        glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(mirrorView));
+        glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projectionMirror));
+        glUniform3fv(viewPos, 1, glm::value_ptr(obj.position));
 
-        for (SceneObject& obj : scene) {
-            if (obj.meshName == "mirror") continue;
-            if (obj.meshName != "backdrop" && obj.meshName != "moon") backDropLoop(obj);
-            sceneLoop(obj);
+        for (SceneObject& inner : scene) {
+            if (inner.meshName == "mirror") continue;
+            sceneLoop(inner);
         }
+
+        skyMirrorLoop();
+
+        for (SceneObject& inner : scene) {
+            if (inner.meshName != "backdrop" && inner.meshName != "moon") continue;
+            backMirrorDropLoop(inner);
+        }
+
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        glUseProgram(shaderProgram);
         glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
         glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
         glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
 
         glm::mat4 model = glm::mat4(1.0f);
+        obj.position = glm::vec3(mirrorX * 15,obj.position.y, mirrorZ* 15);
         model = glm::translate(model, obj.position);
-        model = glm::rotate(model, glm::radians(obj.rotationY), glm::vec3(0, 1, 0));
+        model = glm::rotate(model, static_cast<float>(angle1), glm::vec3(0, 1, 0));
         model = glm::scale(model, obj.scale);
         Mesh& mesh = meshCache[obj.meshName];
 
         glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
         glUniform3fv(tintLoc, 1, glm::value_ptr(obj.tint));
-        glUniform3fv(viewPos, 1, glm::value_ptr(obj.position));
         glUniform1f(specStrength, obj.specularStrength);
+        glUniform1i(diffuseLoc, 0);
 
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, texture);

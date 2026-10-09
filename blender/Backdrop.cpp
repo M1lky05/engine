@@ -120,3 +120,43 @@ void backDropLoop(SceneObject& obj) {
     glDepthMask(GL_TRUE);
     glDepthFunc(GL_LESS);
 }
+void backMirrorDropLoop(SceneObject& obj) {
+    glUseProgram(backdropProgram);
+    glUniformMatrix4fv(backV, 1, GL_FALSE, glm::value_ptr(mirrorView));
+    glUniformMatrix4fv(backP, 1, GL_FALSE, glm::value_ptr(projectionMirror));
+
+
+    glDepthFunc(GL_LEQUAL);
+    glDepthMask(GL_FALSE);
+
+
+
+    glm::mat4 model = glm::mat4(1.0f);
+    if (obj.meshName == "moon") {
+        obj.position = glm::vec3(0.0f, moonY, moonZ) * 5.0f;
+        model = glm::translate(model, obj.position);
+        model = glm::rotate(model, static_cast<float>(angle), glm::vec3(1, 0, 0));
+        model = glm::scale(model, obj.scale);
+    }
+    else {
+        model = glm::translate(model, obj.position);
+        model = glm::rotate(model, glm::radians(obj.rotationY), glm::vec3(0, 1, 0));
+        model = glm::scale(model, obj.scale);
+    }
+
+    glUniformMatrix4fv(backM, 1, GL_FALSE, glm::value_ptr(model));
+
+    Mesh& mesh = meshCache[obj.meshName];
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, mesh.textureID);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, mesh.specID);
+    glUniform1i(backT, 0);
+
+    glBindVertexArray(mesh.vao);
+    glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, 0);
+
+    glDepthMask(GL_TRUE);
+    glDepthFunc(GL_LESS);
+}
+

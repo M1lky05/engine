@@ -3,7 +3,7 @@
 #include "Camera.h"
 #include "Renderer.h"
 #include "Shader.h"
-
+#include "SkyBox.h"
 #include <glm/glm.hpp>
 #include <GLFW/glfw3.h>
 unsigned int fbo,rbo;
@@ -12,6 +12,9 @@ unsigned int texture;
 glm::mat4 projectionMirror;
 glm::mat4 mirrorView;
 glm::vec3 origin;
+double angle1;
+double mirrorX, mirrorZ;
+
 
 void mirrorSetup() {
 	glGenFramebuffers(1, &fbo);
@@ -39,6 +42,8 @@ void mirrorSetup() {
 
 }
 void mirrorLoop() {
+
+
 		glBindFramebuffer(GL_FRAMEBUFFER, fbo);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(mirrorView));
@@ -46,4 +51,12 @@ void mirrorLoop() {
 
 
 
+
+}
+double mirrorRotation() {
+	angle1 = glfwGetTime() * 0.5;
+
+	mirrorZ = std::sin(angle1);
+	mirrorX = -std::cos(angle1);
+	return angle1;
 }

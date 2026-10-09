@@ -7,9 +7,9 @@
         { "mesh": "light",    "position": [10, 10, 10],     "rotationY": 60, "scale": [0.25, 0.25, 0.25], "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false },
         { "mesh": "blud",     "position": [0, 1, -10],      "rotationY": 60, "scale": [2, 2, 2],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false },
         { "mesh": "bube",     "position": [5, 1, 5],        "rotationY": 60, "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 10.0, "outlined": false },
-        { "mesh": "backdrop", "position": [0, 0.1, 0],      "rotationY": 0,  "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false },
         { "mesh": "moon",     "position": [0, 0, 0],        "rotationY": 0,  "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false },
-        { "mesh": "mirror",     "position": [1, 0, 12],        "rotationY": 90,  "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false }
+        { "mesh": "mirror",     "position": [1, 2, 7],        "rotationY": 90,  "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false }
+
 
     ],
     "lights": [

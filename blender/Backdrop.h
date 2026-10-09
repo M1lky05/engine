@@ -12,4 +12,5 @@ extern double moonZ, moonY;
 void backSetup();
 double moonR();
 void backDropLoop(SceneObject& obj);
+void backMirrorDropLoop(SceneObject& obj);
 
