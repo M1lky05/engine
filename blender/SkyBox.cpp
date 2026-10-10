@@ -92,9 +92,10 @@ static void checkSky(unsigned int shader, const char* label) {
     }
 }
 
+unsigned int currentSkyBox;
 int width, height, nrChannels;
 
-unsigned int daySky, nightSky;
+unsigned int daySky, nightSky, trueNightSky;
 
 static unsigned int loadCubemap(const std::string& folder) {
     unsigned int id;
@@ -134,6 +135,7 @@ static unsigned int loadCubemap(const std::string& folder) {
 
     return id;
 }
+void mmdecisions();
 
 void skySetup() {
     unsigned int skyV = glCreateShader(GL_VERTEX_SHADER);
@@ -177,8 +179,13 @@ void skySetup() {
     glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
 
     daySky = loadCubemap("items/backdrop/day/");
-    nightSky = loadCubemap("items/backdrop/night/");
+    nightSky = loadCubemap("items/backdrop/night/"); 
+    trueNightSky = loadCubemap("items/backdrop/trueNight/");
+}
+unsigned int current;
 
+void mmdecisions() {
+    current = currentSkyBox == 0 ? daySky : currentSkyBox == 1 ? nightSky : trueNightSky;
 }
 
 void skyLoop() {
@@ -194,7 +201,8 @@ void skyLoop() {
 
     
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, sun ? daySky : nightSky);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, current);
+
     glBindVertexArray(skyvao);
     glDrawArrays(GL_TRIANGLES, 0, 36);
 
@@ -217,7 +225,7 @@ void skyMirrorLoop() {
     glUniformMatrix4fv(skyProjLoc, 1, GL_FALSE, glm::value_ptr(projectionMirror));
     
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, sun ? daySky : nightSky);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, current);
     glBindVertexArray(skyvao);
     glDrawArrays(GL_TRIANGLES, 0, 36);
 

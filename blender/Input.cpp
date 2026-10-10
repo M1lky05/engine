@@ -7,6 +7,7 @@
 #include "Scene.h"
 #include "Camera.h"
 #include "Renderer.h"
+#include "Skybox.h"
 
 bool sun = false;
 bool lantern = true;
@@ -34,6 +35,8 @@ void Input() {
     bool eIsDown = glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS;
     if (eIsDown && !eWasDown) {
         sun = !sun;
+        currentSkyBox = (currentSkyBox + 1) % 3;
+        mmdecisions();
     }
     eWasDown = eIsDown;
 
@@ -62,4 +65,5 @@ void Input() {
         loadScene();
     }
     lWasDown = lIsDown;
+
 }

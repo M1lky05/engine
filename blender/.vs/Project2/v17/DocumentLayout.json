@@ -3,40 +3,52 @@
   "WorkspaceRootPath": "D:\\Desktop\\projects\\engine\\blender\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Setup.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Setup.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Input.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Input.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\SkyBox.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:SkyBox.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\MeshLoader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:MeshLoader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Mirror.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Mirror.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\SkyBox.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:SkyBox.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Backdrop.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Backdrop.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Input.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Input.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\MeshLoader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:MeshLoader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Pause.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Pause.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Mirror.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Mirror.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Renderer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Setup.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Setup.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Shader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Shader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Mesh.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Renderer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Window.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -47,20 +59,12 @@
       "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Window.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\SkyBox.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:SkyBox.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\MainScene.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:MainScene.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Text.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:Text.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\SkyBox.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|solutionrelative:SkyBox.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{024BF870-F9E9-4D2B-8C8E-CB0F259EEC98}|Project2.vcxproj|D:\\Desktop\\projects\\engine\\blender\\Backdrop.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -86,49 +90,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Setup.cpp",
-              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Setup.cpp",
-              "RelativeDocumentMoniker": "Setup.cpp",
-              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Setup.cpp",
-              "RelativeToolTip": "Setup.cpp",
-              "ViewState": "AgIAABMAAAAAAAAAAAAUwCwAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-10-10T06:43:56.623Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "SkyBox.h",
-              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\SkyBox.h",
-              "RelativeDocumentMoniker": "SkyBox.h",
-              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\SkyBox.h",
-              "RelativeToolTip": "SkyBox.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-10-06T17:15:23.37Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "Renderer.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Renderer.cpp",
               "RelativeDocumentMoniker": "Renderer.cpp",
               "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Renderer.cpp",
               "RelativeToolTip": "Renderer.cpp",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAUwA4AAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAACAAAAAAAAAAAAAtwD8AAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-06T17:13:32.991Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 5,
               "Title": "Pause.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Pause.cpp",
               "RelativeDocumentMoniker": "Pause.cpp",
@@ -141,26 +120,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 1,
               "Title": "SkyBox.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\SkyBox.cpp",
               "RelativeDocumentMoniker": "SkyBox.cpp",
               "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\SkyBox.cpp",
               "RelativeToolTip": "SkyBox.cpp",
-              "ViewState": "AgIAAIUAAAAAAAAAAAAUwJAAAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAAK8AAAAAAAAAAAAUwL8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-06T16:58:44.966Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "Backdrop.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Backdrop.cpp",
               "RelativeDocumentMoniker": "Backdrop.cpp",
               "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Backdrop.cpp",
               "RelativeToolTip": "Backdrop.cpp",
-              "ViewState": "AgIAACkAAAAAAAAAAAAowFEAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAowFEAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-06T17:12:52.504Z",
               "EditorCaption": ""
@@ -168,19 +147,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "Renderer.h",
-              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Renderer.h",
-              "RelativeDocumentMoniker": "Renderer.h",
-              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Renderer.h",
-              "RelativeToolTip": "Renderer.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-10-10T06:23:25.779Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
               "Title": "Mirror.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Mirror.cpp",
               "RelativeDocumentMoniker": "Mirror.cpp",
@@ -193,20 +159,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Mesh.cpp",
-              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Mesh.cpp",
-              "RelativeDocumentMoniker": "Mesh.cpp",
-              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Mesh.cpp",
-              "RelativeToolTip": "Mesh.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-10-09T07:49:12.129Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "MeshLoader.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\MeshLoader.cpp",
               "RelativeDocumentMoniker": "MeshLoader.cpp",
@@ -219,7 +172,72 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 2,
+              "Title": "SkyBox.h",
+              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\SkyBox.h",
+              "RelativeDocumentMoniker": "SkyBox.h",
+              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\SkyBox.h",
+              "RelativeToolTip": "SkyBox.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-10-06T17:15:23.37Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Setup.cpp",
+              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Setup.cpp",
+              "RelativeDocumentMoniker": "Setup.cpp",
+              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Setup.cpp",
+              "RelativeToolTip": "Setup.cpp",
+              "ViewState": "AgIAABEAAAAAAAAAAAAUwCoAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-10-10T06:43:56.623Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Renderer.h",
+              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Renderer.h",
+              "RelativeDocumentMoniker": "Renderer.h",
+              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Renderer.h",
+              "RelativeToolTip": "Renderer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-10-10T06:23:25.779Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Shader.cpp",
+              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Shader.cpp",
+              "RelativeDocumentMoniker": "Shader.cpp",
+              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Shader.cpp",
+              "RelativeToolTip": "Shader.cpp",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAUwA0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-10-10T12:22:15.35Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Mesh.cpp",
+              "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Mesh.cpp",
+              "RelativeDocumentMoniker": "Mesh.cpp",
+              "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Mesh.cpp",
+              "RelativeToolTip": "Mesh.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-10-09T07:49:12.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "Text.txt",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Text.txt",
               "RelativeDocumentMoniker": "Text.txt",
@@ -231,7 +249,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "Window.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Window.cpp",
               "RelativeDocumentMoniker": "Window.cpp",
@@ -244,7 +262,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "Backdrop.h",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Backdrop.h",
               "RelativeDocumentMoniker": "Backdrop.h",
@@ -256,7 +274,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "level.json",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\level.json",
               "RelativeDocumentMoniker": "level.json",
@@ -268,7 +286,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "Mirror.h",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Mirror.h",
               "RelativeDocumentMoniker": "Mirror.h",
@@ -280,7 +298,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "json.hpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\json.hpp",
               "RelativeDocumentMoniker": "json.hpp",
@@ -298,7 +316,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "Window.h",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Window.h",
               "RelativeDocumentMoniker": "Window.h",
@@ -311,20 +329,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 0,
               "Title": "Input.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\Input.cpp",
               "RelativeDocumentMoniker": "Input.cpp",
               "ToolTip": "D:\\Desktop\\projects\\engine\\blender\\Input.cpp",
               "RelativeToolTip": "Input.cpp",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAUwBoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-06T17:29:45.575Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "MainScene.cpp",
               "DocumentMoniker": "D:\\Desktop\\projects\\engine\\blender\\MainScene.cpp",
               "RelativeDocumentMoniker": "MainScene.cpp",

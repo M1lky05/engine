@@ -219,5 +219,8 @@
     <Image Include="items\backdrop\night\top.jpg">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="items\floor.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

@@ -272,6 +272,7 @@
     <Image Include="items\brick.jpg" />
     <Image Include="items\container2.png" />
     <Image Include="items\container2_specular.png" />
+    <Image Include="items\floor.jpg" />
     <Image Include="items\grass.png" />
     <Image Include="items\milkyway_sky.jpg" />
     <Image Include="items\moon1.png" />
