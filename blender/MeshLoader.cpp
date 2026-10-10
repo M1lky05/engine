@@ -21,7 +21,7 @@ void loadOBJ(const std::string& name, const char* path, const char* texPath, con
     std::string fullPath = s + path;
 
     if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &err, fullPath.c_str())) {
-        std::cout << "Failed to load " << fullPath.c_str() << ": " << err << std::endl;
+        std::cout<< "\033[31m" << "Failed to load " << fullPath.c_str() << ": " << err << "\033[0m"<<std::endl;
         return;
     }
 

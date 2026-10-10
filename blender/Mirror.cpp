@@ -54,7 +54,7 @@ void mirrorLoop() {
 
 }
 double mirrorRotation() {
-	angle1 = glfwGetTime() * 0.5;
+	angle1 = gameTime * 0.5;
 
 	mirrorZ = std::sin(angle1);
 	mirrorX = -std::cos(angle1);

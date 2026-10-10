@@ -80,7 +80,7 @@ void backSetup() {
 }
 
 double moonR() {
-    angle = glfwGetTime() * 0.05;
+    angle = gameTime * 0.05;
 
     moonY = std::sin(angle);
     moonZ = -std::cos(angle);

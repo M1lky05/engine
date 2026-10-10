@@ -5,7 +5,10 @@
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include "Window.h"
+#include "Pause.h"
 
 GLFWwindow* window;
 
 double timeStart;
+
+

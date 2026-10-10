@@ -6,6 +6,7 @@
 #include "Pause.h"
 #include "Scene.h"
 #include "Camera.h"
+#include "Renderer.h"
 
 bool sun = false;
 bool lantern = true;

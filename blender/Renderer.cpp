@@ -21,8 +21,11 @@
 #include "MainScene.h"
 
 glm::vec3 susblud;
+double angleRender;
+double gameTime = 0.0;   
+double lastReal = 0.0;  
 void Renderer(GLFWwindow* window) {
-    timeStart = glfwGetTime();
+    double nowReal = glfwGetTime();
 
     if (glfwGetKey(window, GLFW_KEY_B) == GLFW_PRESS)
         glfwSetWindowShouldClose(window, true);
@@ -31,9 +34,18 @@ void Renderer(GLFWwindow* window) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
     glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
 
-    updateCamera();
-    double angle = moonR();
-    double angle1 = mirrorRotation();
+    nowReal = glfwGetTime();
+    double timeDif = nowReal - lastReal;
+    lastReal = nowReal;
+
+    if (!paused) gameTime += timeDif;
+
+
+        updateCamera();
+        double angle = moonR();
+        angleRender = mirrorRotation();
+
+
 
     glUseProgram(shaderProgram);
 
@@ -150,7 +162,7 @@ void Renderer(GLFWwindow* window) {
         glm::mat4 model = glm::mat4(1.0f);
         obj.position = glm::vec3(mirrorX * 15,obj.position.y, mirrorZ* 15);
         model = glm::translate(model, obj.position);
-        model = glm::rotate(model, static_cast<float>(angle1), glm::vec3(0, 1, 0));
+        model = glm::rotate(model, static_cast<float>(angleRender), glm::vec3(0, 1, 0));
         model = glm::scale(model, obj.scale);
         Mesh& mesh = meshCache[obj.meshName];
 

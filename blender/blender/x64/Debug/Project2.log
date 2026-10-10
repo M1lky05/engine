@@ -1,4 +1,2 @@
-﻿  SkyBox.cpp
-  glad.c
-LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+﻿  Setup.cpp
   Project2.vcxproj -> D:\Desktop\projects\engine\blender\x64\Debug\blender.exe
