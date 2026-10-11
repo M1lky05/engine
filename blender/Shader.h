@@ -5,7 +5,7 @@ extern const char* vertSrc;
 
 extern glm::mat4 projection;
 extern unsigned int shaderProgram;
-extern int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient;
+extern int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity;
 extern int viewPos, specStrength;
 extern int lightPosLoc[10], lightColourLoc[10], lightCountLoc, lightTypeLoc[10], meep;
 

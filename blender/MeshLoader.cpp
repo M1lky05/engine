@@ -12,7 +12,7 @@
 
 std::string s = "items/";
 
-void loadOBJ(const std::string& name, const char* path, const char* texPath, const char* texPath1 ) {
+void loadOBJ(const std::string& name, const char* path, const char* texPath, const char* texPath1) {
     tinyobj::attrib_t attrib;
     std::vector<tinyobj::shape_t> shapes;
     std::vector<tinyobj::material_t> materials;
@@ -21,7 +21,7 @@ void loadOBJ(const std::string& name, const char* path, const char* texPath, con
     std::string fullPath = s + path;
 
     if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &err, fullPath.c_str())) {
-        std::cout<< "\033[31m" << "Failed to load " << fullPath.c_str() << ": " << err << "\033[0m"<<std::endl;
+        std::cout << "\033[31m" << "Failed to load " << fullPath.c_str() << ": " << err << "\033[0m" << std::endl;
         return;
     }
 
@@ -44,7 +44,7 @@ void loadOBJ(const std::string& name, const char* path, const char* texPath, con
                 vertices.push_back(0.0f);
                 vertices.push_back(1.0f);
                 vertices.push_back(0.0f);
-            }      
+            }
             if (idx.texcoord_index >= 0) {
                 vertices.push_back(attrib.texcoords[2 * idx.texcoord_index + 0]);
                 vertices.push_back(attrib.texcoords[2 * idx.texcoord_index + 1]);
@@ -63,4 +63,13 @@ void loadOBJ(const std::string& name, const char* path, const char* texPath, con
     m.textureID = texPath ? loadTexture((s + texPath).c_str()) : whiteTexture;
     m.specID = texPath1 ? loadTexture((s + texPath1).c_str()) : whiteTexture;
     meshCache[name] = m;
+
+    if (m.indexCount > 0) {
+        std::cout << "\033[32m[OK]\033[0m    " << name
+            << "  (" << m.indexCount << " indices)" << std::endl;
+    }
+    else {
+        std::cout << "\033[31m[FAIL]\033[0m  " << name
+            << "  no geometry from " << fullPath << std::endl;
+    }
 }

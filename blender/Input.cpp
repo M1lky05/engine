@@ -35,8 +35,6 @@ void Input() {
     bool eIsDown = glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS;
     if (eIsDown && !eWasDown) {
         sun = !sun;
-        currentSkyBox = (currentSkyBox + 1) % 3;
-        mmdecisions();
     }
     eWasDown = eIsDown;
 
@@ -65,5 +63,13 @@ void Input() {
         loadScene();
     }
     lWasDown = lIsDown;
+
+    static bool nWasDown = false;
+    bool nIsDown = glfwGetKey(window, GLFW_KEY_N) == GLFW_PRESS;
+    if (nIsDown && !nWasDown) {
+        currentSkyBox = (currentSkyBox + 1) % 3;
+        mmdecisions();
+    }
+    nWasDown = nIsDown;
 
 }

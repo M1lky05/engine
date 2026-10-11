@@ -45,9 +45,10 @@ void Setup() {
 	loadOBJ("light", "lightThing.obj");
 	loadOBJ("blud", "cube.obj", "bludington.jpg");
 	loadOBJ("bube", "cube.obj", "container2.png", "container2_specular.png");
-	loadOBJ("moon", "moonsus.obj", "moon2.png");
+	loadOBJ("moon", "moonsus.obj", "moon1.png");
 	loadOBJ("backdrop", "mountain.obj", "mountain_PNG16.png");
 	loadOBJ("mirror", "mirror.obj", "bludington.jpg");
+	loadOBJ("gun", "Untitled.obj");
 
 	loadScene();
 

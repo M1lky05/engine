@@ -145,6 +145,7 @@
     <Object Include="items\mountain.obj" />
     <Object Include="items\person.obj" />
     <Object Include="items\testSky.obj" />
+    <Object Include="items\Untitled.obj" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="items\9078.jpg">

@@ -136,6 +136,7 @@ static unsigned int loadCubemap(const std::string& folder) {
     return id;
 }
 void mmdecisions();
+unsigned int current;
 
 void skySetup() {
     unsigned int skyV = glCreateShader(GL_VERTEX_SHADER);
@@ -181,8 +182,9 @@ void skySetup() {
     daySky = loadCubemap("items/backdrop/day/");
     nightSky = loadCubemap("items/backdrop/night/"); 
     trueNightSky = loadCubemap("items/backdrop/trueNight/");
+
+    current = daySky;
 }
-unsigned int current;
 
 void mmdecisions() {
     current = currentSkyBox == 0 ? daySky : currentSkyBox == 1 ? nightSky : trueNightSky;

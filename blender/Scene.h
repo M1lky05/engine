@@ -11,6 +11,7 @@ struct SceneObject {
     glm::vec3 tint;
     float specularStrength;
     bool outlined;
+    float reflectivity = 0.0f;
 };
 struct LightObj {
     glm::vec3 position;

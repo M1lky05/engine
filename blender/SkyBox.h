@@ -2,7 +2,7 @@
 #include <vector>
 #include "Texture.h"
 
-extern unsigned int currentSkyBox;
+extern unsigned int currentSkyBox, current;
 
 
 

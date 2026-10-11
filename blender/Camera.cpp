@@ -11,6 +11,7 @@ float camZ;
 glm::vec3 cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
 glm::vec3 cameraFront = glm::vec3(0.0f, 0.0f, -1.0f);
 glm::vec3 cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
+glm::vec3 cameraRight = glm::vec3(0.0f, 1.0f, 0.0f);
 glm::mat4 view;
 glm::vec3 mreh;
 
@@ -70,6 +71,7 @@ void mouse_callback(GLFWwindow* window, double xpos, double ypos)
     flatFront = glm::normalize(glm::vec3(direction.x, 0.0f, direction.z));
 
     cameraFront = glm::normalize(direction);
+    cameraRight = glm::normalize(glm::cross(cameraFront, cameraUp));
 
 
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);

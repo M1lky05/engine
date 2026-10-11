@@ -39,6 +39,8 @@ const char* fragSrc = "#version 330 core\n"
 "uniform vec3 direction[10];\n"
 "uniform float cutOff[10];\n"
 "uniform float outcutOff[10];\n"
+"uniform float reflectivity;\n"
+"uniform samplerCube cubemap;\n"
 "uniform int lightType[10];\n"
 "uniform float ambient;\n"
 "uniform int lightCount;\n"
@@ -49,6 +51,7 @@ const char* fragSrc = "#version 330 core\n"
 "{\n"
 "    vec3 norm = normalize(fragNormal);\n"
 "    vec3 viewDir = normalize(viewPos - FragPos);\n"
+"    vec3 R = reflect(-viewDir, normalize(fragNormal));\n"
 "    vec3 lighting = vec3(0.0);\n"
 "    float specMask = texture(specMap, texCoords * meep).r;\n"
 "    for (int i = 0; i < lightCount; i++)\n"
@@ -77,14 +80,16 @@ const char* fragSrc = "#version 330 core\n"
 "        float spec = pow(max(dot(norm, halfway), 0.0), 32.0);\n"
 "        lighting += lightColour[i] * (0.7 * lit + specStrength * spec * specMask) * lightAtten * intensity;\n"
 "    }\n"
+"       vec3 reflected = texture(cubemap, R).rgb;\n"
 "    vec3 texColour = texture(diffuseMap, texCoords * meep).rgb;\n"
-"    vec3 colour = texColour * tint * (ambient + lighting);\n"
+"       vec3 surface = mix(texColour, reflected, reflectivity);\n"
+"    vec3 colour = surface * tint * (ambient + lighting);\n"
 "    FragColor = vec4(colour, 1.0);\n"
 "}\0";
 
 glm::mat4 projection;
 unsigned int shaderProgram;
-int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient;
+int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity;
 int viewPos;
 int specStrength;
 int lightPosLoc[10], lightColourLoc[10], lightCountLoc, lightTypeLoc[10], meep;
@@ -140,6 +145,9 @@ void buildShaderProgram() {
     meep = glGetUniformLocation(shaderProgram, "meep");
     specMap = glGetUniformLocation(shaderProgram, "specMap");
     ambient = glGetUniformLocation(shaderProgram, "ambient");
+    samplerCube = glGetUniformLocation(shaderProgram, "cubemap");
+    reflectivity = glGetUniformLocation(shaderProgram, "reflectivity");
+
 
     for (int i = 0; i < 10; i++) {
         char name[32];

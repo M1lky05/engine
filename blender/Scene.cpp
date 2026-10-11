@@ -43,8 +43,9 @@ void loadScene() {
         glm::vec3 tint = glm::vec3(objects["tint"][0], objects["tint"][1], objects["tint"][2]);
         float reflect = objects["specular"];
         bool outline = objects["outlined"];
+        float refelct2 = objects["reflectivity"];
 
-        scene.push_back({ name, position, rotation, scale, tint, reflect, outline });
+        scene.push_back({ name, position, rotation, scale, tint, reflect, outline, refelct2 });
     }
     for (const auto& l : data["lights"]) {
          glm::vec3 position = glm::vec3(l["position"][0], l["position"][1], l["position"][2]);
