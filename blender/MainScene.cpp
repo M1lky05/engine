@@ -24,6 +24,8 @@
 
 
 void sceneLoop(SceneObject& obj) {
+    if (obj.meshName == "backdrop" || obj.meshName == "moon" || obj.meshName == "mirror") return;
+
     glm::mat4 model = glm::mat4(1.0f);
 
     if (obj.meshName == "gun") {
@@ -55,7 +57,6 @@ void sceneLoop(SceneObject& obj) {
         else {
             glStencilMask(0x00);
         }
-        if (obj.meshName == "backdrop" || obj.meshName == "moon" || obj.meshName == "mirror") return;
 
         if (obj.meshName == "floor") {
             glUniform1i(meep, 100);

@@ -10,5 +10,6 @@ extern double mirrorX, mirrorZ;
 extern unsigned int texture;
 
 void mirrorSetup();
+void okayMirror();
 void mirrorLoop();
 double mirrorRotation();

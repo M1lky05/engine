@@ -135,11 +135,12 @@ void Renderer(GLFWwindow* window) {
         susblud = obj.position;
         mirrorView = glm::lookAt(susblud, origin, cameraUp);
 
-        mirrorLoop();
+        okayMirror();
         glUseProgram(shaderProgram);
         glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(mirrorView));
         glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projectionMirror));
         glUniform3fv(viewPos, 1, glm::value_ptr(obj.position));
+
 
         for (SceneObject& inner : scene) {
             if (inner.meshName == "mirror") continue;
@@ -152,6 +153,8 @@ void Renderer(GLFWwindow* window) {
             if (inner.meshName != "backdrop" && inner.meshName != "moon") continue;
             backMirrorDropLoop(inner);
         }
+
+        mirrorLoop();
 
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
         glUseProgram(shaderProgram);
@@ -166,9 +169,11 @@ void Renderer(GLFWwindow* window) {
         model = glm::scale(model, obj.scale);
         Mesh& mesh = meshCache[obj.meshName];
 
+
         glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
         glUniform3fv(tintLoc, 1, glm::value_ptr(obj.tint));
         glUniform1f(specStrength, obj.specularStrength);
+        glUniform1f(reflectivity, obj.reflectivity);
         glUniform1i(diffuseLoc, 0);
 
         glActiveTexture(GL_TEXTURE0);
