@@ -19,6 +19,8 @@
 #include "json.hpp"
 #include "Mirror.h"
 #include "MainScene.h"
+#include "DepthMap.h"
+#include "Shader.h"
 
 glm::vec3 susblud;
 double angleRender;
@@ -46,6 +48,13 @@ void Renderer(GLFWwindow* window) {
         angleRender = mirrorRotation();
 
 
+    int count = (int)lights.size();
+    lights[0].position = cameraPos;
+    lights[2].position = cameraPos;
+    glm::vec3 heheheha = glm::vec3(0.0, moonY, moonZ);
+    lights[1].position = glm::normalize(heheheha);
+
+    shadowLoopMoon(lights[1]);
 
     glUseProgram(shaderProgram);
 
@@ -53,33 +62,34 @@ void Renderer(GLFWwindow* window) {
     glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
     glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
 
-    int count = (int)lights.size();
-    lights[0].position = cameraPos;
-    lights[2].position = cameraPos;
-    glm::vec3 heheheha = glm::vec3(0.0, moonY, moonZ);
-    lights[1].position = glm::normalize(heheheha);
+    glUniformMatrix4fv(lightSpaceMatrixLoc, 1, GL_FALSE, glm::value_ptr(lightSpaceMatrix));
+    glUniform1i(shadowMapLoc, 3);
+    glActiveTexture(GL_TEXTURE3);
+    glBindTexture(GL_TEXTURE_2D, depthMap);
+    glActiveTexture(GL_TEXTURE0);
 
     if (count > 10) count = 10;
     float moonUp = std::max(lights[1].position.y, 0.0f);
     lights[1].strength = sun ? 1.0f * moonUp : 0.0f;
     glUniform1f(ambient, sun ? 0.1f * moonUp : 0.0f);
 
-
     glUniform1i(lightCountLoc, count);
 
-    for (size_t i{}; i < lights.size(); ++i) {
-        glUniform3fv(lightPosLoc[i], 1, glm::value_ptr(lights[i].position));
-        glUniform3fv(lightColourLoc[i], 1, glm::value_ptr(lights[i].colour * lights[i].strength));
-        glUniform1i(lightTypeLoc[i], lights[i].lightType);
+    for (int i = 0; i < count; i++) {
+        LightObj& light = lights[i];
+        glUniform3fv(lightPosLoc[i], 1, glm::value_ptr(light.position));
+        glUniform3fv(lightColourLoc[i], 1, glm::value_ptr(light.colour * light.strength));
+        glUniform1i(lightTypeLoc[i], light.lightType);
         glUniform3fv(directionT[i], 1, glm::value_ptr(cameraFront));
         glUniform1f(cutOff[i], glm::cos(glm::radians(10.0f)));
         glUniform1f(outcutOff[i], glm::cos(glm::radians(23.0f)));
-
-
     }
+
     for (SceneObject& obj : scene) {
         sceneLoop(obj);
     }
+
+
 
 
 

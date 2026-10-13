@@ -16,6 +16,7 @@
 #include <fstream>
 #include "Scene.h"
 #include "Mirror.h"
+#include "DepthMap.h"
 
 
 
@@ -34,6 +35,7 @@ void Setup() {
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 	glfwSetCursorPosCallback(window, mouse_callback);
 	buildShaderProgram();
+	shadowSetup();
 	backSetup();
 	mirrorSetup();
 	buildPauseProgram();

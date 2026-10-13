@@ -69,6 +69,9 @@
     <ClCompile Include="Librarys\glad.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="DepthMap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stb_image.h">
@@ -123,6 +126,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MainScene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DepthMap.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

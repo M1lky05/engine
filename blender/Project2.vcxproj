@@ -140,6 +140,7 @@
   <ItemGroup>
     <ClCompile Include="Backdrop.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="DepthMap.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Librarys\glad.c" />
     <ClCompile Include="main.cpp" />
@@ -161,6 +162,7 @@
     <ClInclude Include="B:\tiny_obj_loader.h" />
     <ClInclude Include="Backdrop.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="DepthMap.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="MainScene.h" />
     <ClInclude Include="Mesh.h" />
