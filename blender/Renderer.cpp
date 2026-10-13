@@ -72,8 +72,8 @@ void Renderer(GLFWwindow* window) {
         glUniform3fv(lightColourLoc[i], 1, glm::value_ptr(lights[i].colour * lights[i].strength));
         glUniform1i(lightTypeLoc[i], lights[i].lightType);
         glUniform3fv(directionT[i], 1, glm::value_ptr(cameraFront));
-        glUniform1f(cutOff[i], glm::cos(glm::radians(15.5f)));
-        glUniform1f(outcutOff[i], glm::cos(glm::radians(17.5f)));
+        glUniform1f(cutOff[i], glm::cos(glm::radians(10.0f)));
+        glUniform1f(outcutOff[i], glm::cos(glm::radians(23.0f)));
 
 
     }

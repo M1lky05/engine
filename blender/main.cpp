@@ -22,6 +22,7 @@ int main() {
 
     glfwWindowHint(GLFW_SAMPLES, 4);
 
+    glfwWindowHint(GLFW_SRGB_CAPABLE, GL_TRUE);
     window = glfwCreateWindow(800, 600, "LearnOpenGL", NULL, NULL);
     if (window == NULL) {
         std::cout << "Failed to create GLFW window" << std::endl;

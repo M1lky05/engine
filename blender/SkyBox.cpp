@@ -115,7 +115,7 @@ static unsigned int loadCubemap(const std::string& folder) {
         std::cout << path << " -> " << (data ? "ok" : "FAILED")
             << " " << width << "x" << height << " ch=" << nrChannels << std::endl;
         if (data) {
-            glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, GL_RGB,
+            glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, GL_SRGB,
                 width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
 
         }

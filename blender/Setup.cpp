@@ -1,3 +1,4 @@
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include "MeshLoader.h"
 #include "Pause.h"
@@ -26,6 +27,7 @@ void Setup() {
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_STENCIL_TEST);
 	glEnable(GL_CULL_FACE);
+	glEnable(GL_FRAMEBUFFER_SRGB);
 	glCullFace(GL_BACK);
 	glFrontFace(GL_CCW);
 	stencilSetup();
