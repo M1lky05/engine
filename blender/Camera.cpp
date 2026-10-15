@@ -22,11 +22,13 @@ float lastX = 400, lastY = 300;
 
 glm::vec3 flatFront;
 
-glm::vec3 direction;
 bool firstMouse = true;
 
 double lastXMreh;
 double lastYMreh;
+
+glm::vec3 direction;
+
 
 
 void mouse_callback(GLFWwindow* window, double xpos, double ypos)
@@ -60,7 +62,6 @@ void mouse_callback(GLFWwindow* window, double xpos, double ypos)
     if (pitch < -89.0f)
         pitch = -89.0f;
 
-    glm::vec3 direction;
     direction.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
     direction.y = sin(glm::radians(pitch));
     direction.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));

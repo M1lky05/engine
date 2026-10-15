@@ -4,6 +4,7 @@
 #include <string>
 #include <thread>
 #include "Camera.h"
+#include "Input.h"
 
 #pragma comment(lib, "Ws2_32.lib")
 
@@ -15,7 +16,7 @@ std::string posTag;
 float timeLast;
 float timeTot;
 
-float px, py, pz;
+float px, py, pz, yawNotMe, pitchNotMe, flash;
 
 void listenLoop() {
     char data[1024];
@@ -25,8 +26,8 @@ void listenLoop() {
         int len = recvfrom(sock, data, sizeof(data) - 1, 0, (sockaddr*)&addr, &addrLen);
         if (len > 0) {
             data[len] = '\0';
-            sscanf_s(data, "Position P%*d: %f %f %f", &px, &py, &pz);   
-            std::cout << px << " " << py << " " << pz << std::endl;
+            sscanf_s(data, "Position P%*d: %f %f %f %f %f %f", &px, &py, &pz, &yawNotMe, &pitchNotMe, &flash);
+            std::cout << "P2 pos: " << px << " " << py << " " << pz << "  look: " << yawNotMe << " " << pitchNotMe << "  torch: " << flash << std::endl;
         }
     }
 }
@@ -78,8 +79,7 @@ int client() {
     if (timeTot >= 0.01) {
 
         if (sus == true) {                         
-            std::string message2 = posTag + " " + std::to_string(cameraPos.x) + " " + std::to_string(cameraPos.y) + " " + std::to_string(cameraPos.z);
-            sendto(sock, message2.c_str(), (int)message2.size(), 0, (sockaddr*)&server, sizeof(server));
+            std::string message2 = posTag + " " + std::to_string(cameraPos.x) + " " + std::to_string(cameraPos.y) + " " + std::to_string(cameraPos.z) + " " + std::to_string(yaw) + " " + std::to_string(pitch) + " " + std::to_string(flashSend);            sendto(sock, message2.c_str(), (int)message2.size(), 0, (sockaddr*)&server, sizeof(server));
             std::cout << "Sent: " << message2 << std::endl;
         }
         timeTot = 0.0;

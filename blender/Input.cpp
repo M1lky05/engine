@@ -12,8 +12,8 @@
 
 bool sun = false;
 bool lantern = true;
-bool flash = true;
-
+bool flash = false;
+float flashSend = 0.0f;
 void Input() {
 	
     static bool spaceWasDown = false;
@@ -54,7 +54,9 @@ void Input() {
         flash = !flash;
     }
     fWasDown = fIsDown;
-    flash == false ? lights[2].strength = 3.0f : lights[2].strength = 0.0f;
+    flash == false ? flashSend = 0.0f : flashSend = 1.0f;
+    flash == false ? lights[2].strength = 0.0f : lights[2].strength = 1.0f;
+
 
     static bool lWasDown = false;
     bool lIsDown = glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS;

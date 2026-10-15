@@ -21,11 +21,14 @@
 #include "MainScene.h"
 #include "DepthMap.h"
 #include "Shader.h"
+#include "client.h"
 
 glm::vec3 susblud;
 double angleRender;
 double gameTime = 0.0;   
 double lastReal = 0.0;  
+glm::vec3 yawPitchNotMe;
+
 void Renderer(GLFWwindow* window) {
     double nowReal = glfwGetTime();
 
@@ -56,6 +59,7 @@ void Renderer(GLFWwindow* window) {
         glm::vec3 torchPos = cameraPos + right * 0.3f - up * 0.2f;
         lights[0].position = cameraPos;  
         lights[2].position = torchPos;
+        
 
         glm::vec3 heheheha = glm::vec3(0.0, moonY, moonZ);
         lights[1].position = glm::normalize(heheheha);
@@ -81,12 +85,36 @@ void Renderer(GLFWwindow* window) {
         glUniform1i(lightCountLoc, count);
 
 
+        yawPitchNotMe.x = cos(glm::radians(yawNotMe)) * cos(glm::radians(pitchNotMe));
+        yawPitchNotMe.z = sin(glm::radians(yawNotMe)) * cos(glm::radians(pitchNotMe));
+        yawPitchNotMe.y = sin(glm::radians(pitchNotMe));
+
+
+        glm::vec3 otherPlayer = glm::vec3(yawPitchNotMe);
+        glm::vec3 otherPlayerNorm = glm::normalize(otherPlayer);
+
     for (int i = 0; i < count; i++) {
+        glm::vec3 slimere = glm::vec3(0.0f, 0.0f, 0.0f);
+        glm::vec3 lightPos = glm::vec3(0.0f, 0.0f, 0.0f);
+
         LightObj& light = lights[i];
+        if (light.name == "torchYou") {
+            slimere = cameraFront;
+            lightPos = torchPos;
+            light.position = lightPos;
+        }
+
+        if (light.name == "torchNotYou") {
+            slimere = otherPlayerNorm;
+            lightPos = glm::vec3(px, py, pz);
+            light.position = lightPos;
+            light.strength = flash;
+        }
+
         glUniform3fv(lightPosLoc[i], 1, glm::value_ptr(light.position));
         glUniform3fv(lightColourLoc[i], 1, glm::value_ptr(light.colour * light.strength));
         glUniform1i(lightTypeLoc[i], light.lightType);
-        glUniform3fv(directionT[i], 1, glm::value_ptr(cameraFront));
+        glUniform3fv(directionT[i], 1, glm::value_ptr(slimere));
         glUniform1f(cutOff[i], glm::cos(glm::radians(10.0f)));
         glUniform1f(outcutOff[i], glm::cos(glm::radians(23.0f)));
     }

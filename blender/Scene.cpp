@@ -50,12 +50,13 @@ void loadScene() {
         scene.push_back({ name, position, rotation, scale, tint, reflect, outline, refelct2 });
     }
     for (const auto& l : data["lights"]) {
+         std::string name = l["name"];
          glm::vec3 position = glm::vec3(l["position"][0], l["position"][1], l["position"][2]);
          glm::vec3 colour = glm::vec3(l["colour"][0], l["colour"][1], l["colour"][2]);
          float strength = l["strength"];
          int lightType = l["type"];
 
-         lights.push_back({ position, colour, strength, lightType });
+         lights.push_back({name, position, colour , strength, lightType });
 
     }
 

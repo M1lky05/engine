@@ -1,6 +1,6 @@
 #pragma once
 
-extern float px, py, pz;
+extern float px, py, pz, yawNotMe, pitchNotMe, flash;
 
 int client();
 void clientSetup();

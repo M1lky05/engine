@@ -14,10 +14,12 @@ struct SceneObject {
     float reflectivity = 0.0f;
 };
 struct LightObj {
+    std::string name;
     glm::vec3 position;
     glm::vec3 colour;
     float strength;
     int lightType;
+
 };
 
 extern std::vector<SceneObject> scene;

@@ -10,6 +10,8 @@ extern glm::mat4 view;
 extern bool firstMouse;
 extern float yaw;
 extern float pitch;
+extern glm::vec3 direction;
+
 
 void updateCamera();
 void mouse_callback(GLFWwindow* window, double xpos, double ypos);
