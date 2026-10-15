@@ -8,6 +8,7 @@
 #include "Camera.h"
 #include "Renderer.h"
 #include "Skybox.h"
+#include "DepthMap.h"
 
 bool sun = false;
 bool lantern = true;

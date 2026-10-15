@@ -1,9 +1,17 @@
 #pragma once
 #include <glm/glm.hpp>
+#include <vector>                       
 #include "Scene.h"
 
-extern unsigned int depthMap;
-extern glm::mat4 lightSpaceMatrix;
+struct DepthMap {
+	unsigned int depthMap;
+	glm::mat4 lightSpaceMatrix;
+	int lightIndex;                     
+	int slot;                          
+};
+
+extern std::vector<DepthMap> shadows;
 
 void shadowSetup();
-void shadowLoopMoon(const LightObj& moon);
+void buildShadowMaps();                
+void shadowLoopMoon();

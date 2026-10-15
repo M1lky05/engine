@@ -14,25 +14,26 @@ const char* vertSrc = "#version 330 core\n"
 "out vec3 fragNormal;\n"
 "out vec2 texCoords;\n"
 "out vec3 FragPos;\n"
-"out vec4 FragPosLightSpace;\n"
+"out vec4 FragPosLightSpace[2];\n"
 "uniform mat4 model;\n"
 "uniform mat4 view;\n"
 "uniform mat4 projection;\n"
-"uniform mat4 lightSpaceMatrix;\n"
+"uniform mat4 lightSpaceMatrix[2];\n"
 "void main()\n"
 "{\n"
 "    FragPos = vec3(model * vec4(aPos, 1.0));\n"
 "    gl_Position = projection * view * vec4(FragPos, 1.0);\n"
 "    fragNormal = transpose(inverse(mat3(model))) * aNormal;\n"
 "    texCoords = texCoord;\n"
-"    FragPosLightSpace = lightSpaceMatrix * vec4(FragPos, 1.0);\n"
+"    FragPosLightSpace[0] = lightSpaceMatrix[0] * vec4(FragPos, 1.0);\n"
+"    FragPosLightSpace[1] = lightSpaceMatrix[1] * vec4(FragPos, 1.0);\n"
 "}\0";
 
 const char* fragSrc = "#version 330 core\n"
 "in vec3 fragNormal;\n"
 "in vec2 texCoords;\n"
 "in vec3 FragPos;\n"
-"in vec4 FragPosLightSpace;\n"
+"in vec4 FragPosLightSpace[2];\n"
 "out vec4 FragColor;\n"
 "uniform sampler2D diffuseMap;\n"
 "uniform sampler2D specMap;\n"
@@ -44,32 +45,33 @@ const char* fragSrc = "#version 330 core\n"
 "uniform float outcutOff[10];\n"
 "uniform float reflectivity;\n"
 "uniform samplerCube cubemap;\n"
-"uniform sampler2D shadowMap;\n"
+"uniform sampler2D shadowMap[2];\n"
 "uniform int lightType[10];\n"
 "uniform float ambient;\n"
 "uniform int lightCount;\n"
 "uniform int meep;\n"
 "uniform vec3 tint;\n"
 "uniform float specStrength;\n"
-"float ShadowCalculation(vec4 fragPosLightSpace)\n"
+"float ShadowCalculation(vec4 fragPosLightSpace, sampler2D map)\n"
 "{\n"
 "    vec3 proj = fragPosLightSpace.xyz / fragPosLightSpace.w;\n"
 "    proj = proj * 0.5 + 0.5;\n"
 "    if (proj.z > 1.0) return 0.0;\n"
-"    float bias = 0.005;\n"
+"    float bias = 0.001;\n"
 "    float shadow = 0.0;\n"
-"    vec2 texelSize = 1.0 / textureSize(shadowMap, 0);\n"
+"    vec2 texelSize = 1.0 / textureSize(map, 0);\n"
 "    for (int x = -1; x <= 1; x++)\n"
 "        for (int y = -1; y <= 1; y++)\n"
 "        {\n"
-"            float pcf = texture(shadowMap, proj.xy + vec2(x, y) * texelSize).r;\n"
+"            float pcf = texture(map, proj.xy + vec2(x, y) * texelSize).r;\n"
 "            shadow += (proj.z - bias > pcf) ? 1.0 : 0.0;\n"
 "        }\n"
 "    return shadow / 9.0;\n"
 "}\n"
 "void main()\n"
 "{\n"
-"    float shadow = ShadowCalculation(FragPosLightSpace);\n"
+"float shadowMoon = ShadowCalculation(FragPosLightSpace[0], shadowMap[0]);\n"
+"float shadowTorch = ShadowCalculation(FragPosLightSpace[1], shadowMap[1]);\n"
 "    vec3 norm = normalize(fragNormal);\n"
 "    vec3 viewDir = normalize(viewPos - FragPos);\n"
 "    vec3 R = reflect(-viewDir, normalize(fragNormal));\n"
@@ -112,7 +114,9 @@ const char* fragSrc = "#version 330 core\n"
 "        float lit = max(dot(norm, lightDir), 0.0);\n"
 "        float spec = pow(max(dot(norm, halfway), 0.0), 32.0);\n"
 "vec3 ligcolgam = pow(lightColour[i], vec3(2.2));\n"
-"        float shadowFactor = (lightType[i] == 3) ? (1.0 - shadow) : 1.0;\n"
+"        float shadowFactor = 1.0;\n"                                  // FIX: default = no shadow (lantern, point lights)
+"        if (lightType[i] == 3) shadowFactor = 1.0 - shadowMoon;\n"   // FIX: moon uses slot 0
+"        if (lightType[i] == 2) shadowFactor = 1.0 - shadowTorch;\n"  // FIX: torch now uses its map too
 "        lighting += ligcolgam * (0.7 * lit + specStrength * spec * specMask) * lightAtten * intensity * shadowFactor;\n"
 "    }\n"
 "       vec3 reflected = texture(cubemap, R).rgb;\n"
@@ -127,7 +131,7 @@ const char* fragSrc = "#version 330 core\n"
 
 glm::mat4 projection;
 unsigned int shaderProgram;
-int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity, shadowMapLoc, lightSpaceMatrixLoc;
+int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity, shadowMapLoc[2], lightSpaceMatrixLoc[2];
 int viewPos;
 int specStrength;
 int lightPosLoc[10], lightColourLoc[10], lightCountLoc, lightTypeLoc[10], meep;
@@ -143,7 +147,7 @@ void checkShader(unsigned int shader, const char* label) {
     }
 }
 
-static void checkProgram(unsigned int program) {
+void checkProgram(unsigned int program) {
     int ok;
     glGetProgramiv(program, GL_LINK_STATUS, &ok);
     if (!ok) {
@@ -185,8 +189,6 @@ void buildShaderProgram() {
     ambient = glGetUniformLocation(shaderProgram, "ambient");
     samplerCube = glGetUniformLocation(shaderProgram, "cubemap");
     reflectivity = glGetUniformLocation(shaderProgram, "reflectivity");
-    shadowMapLoc = glGetUniformLocation(shaderProgram, "shadowMap");
-    lightSpaceMatrixLoc = glGetUniformLocation(shaderProgram, "lightSpaceMatrix");
 
 
     for (int i = 0; i < 10; i++) {
@@ -205,6 +207,14 @@ void buildShaderProgram() {
         outcutOff[i] = glGetUniformLocation(shaderProgram, name);
     }
     lightCountLoc = glGetUniformLocation(shaderProgram, "lightCount");
+
+    for (int i = 0; i < 2; i++) {
+        char name[32];
+        sprintf_s(name, "lightSpaceMatrix[%d]", i);
+        lightSpaceMatrixLoc[i] = glGetUniformLocation(shaderProgram, name);
+        sprintf_s(name, "shadowMap[%d]", i);
+        shadowMapLoc[i] = glGetUniformLocation(shaderProgram, name);
+    }
 
     projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 500.0f);
 }

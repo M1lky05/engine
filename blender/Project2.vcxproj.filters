@@ -72,6 +72,9 @@
     <ClCompile Include="DepthMap.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="client.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stb_image.h">
@@ -131,10 +134,14 @@
     <ClInclude Include="DepthMap.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="client.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="level.json" />
     <None Include="items\Untitled.glb" />
+    <None Include="server.py" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Text.txt" />
@@ -152,6 +159,7 @@
     <Object Include="items\person.obj" />
     <Object Include="items\testSky.obj" />
     <Object Include="items\Untitled.obj" />
+    <Object Include="items\player.obj" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="items\9078.jpg">

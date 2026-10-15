@@ -10,6 +10,7 @@
 #include "Renderer.h"
 #include "Camera.h"
 #include "Pause.h"
+#include "client.h"
 
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
@@ -50,6 +51,7 @@ int main() {
         updateCamera();
         Renderer(window);
         Input();
+        client();
         Pause();
 
 
@@ -57,6 +59,7 @@ int main() {
         glfwPollEvents();
 
     }
+    clientClose();
     glfwTerminate();
     return 0;
 }

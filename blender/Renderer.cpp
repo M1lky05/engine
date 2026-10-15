@@ -48,32 +48,38 @@ void Renderer(GLFWwindow* window) {
         angleRender = mirrorRotation();
 
 
-    int count = (int)lights.size();
-    lights[0].position = cameraPos;
-    lights[2].position = cameraPos;
-    glm::vec3 heheheha = glm::vec3(0.0, moonY, moonZ);
-    lights[1].position = glm::normalize(heheheha);
+        int count = (int)lights.size();
+        if (count > 10) count = 10;
 
-    shadowLoopMoon(lights[1]);
+        glm::vec3 right = glm::normalize(glm::cross(cameraFront, glm::vec3(0, 1, 0)));
+        glm::vec3 up = glm::cross(right, cameraFront);
+        glm::vec3 torchPos = cameraPos + right * 0.3f - up * 0.2f;
+        lights[0].position = cameraPos;  
+        lights[2].position = torchPos;
 
-    glUseProgram(shaderProgram);
+        glm::vec3 heheheha = glm::vec3(0.0, moonY, moonZ);
+        lights[1].position = glm::normalize(heheheha);
 
-    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
-    glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
-    glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
+        shadowLoopMoon();                                                        // FIX: shadow passes BEFORE binding the main program
 
-    glUniformMatrix4fv(lightSpaceMatrixLoc, 1, GL_FALSE, glm::value_ptr(lightSpaceMatrix));
-    glUniform1i(shadowMapLoc, 3);
-    glActiveTexture(GL_TEXTURE3);
-    glBindTexture(GL_TEXTURE_2D, depthMap);
-    glActiveTexture(GL_TEXTURE0);
+        glUseProgram(shaderProgram);                                             // FIX: moved after the shadow pass (black-blob bug)
+        glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+        glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
+        glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
 
-    if (count > 10) count = 10;
-    float moonUp = std::max(lights[1].position.y, 0.0f);
-    lights[1].strength = sun ? 1.0f * moonUp : 0.0f;
-    glUniform1f(ambient, sun ? 0.1f * moonUp : 0.0f);
+        for (DepthMap& s : shadows) {                                            // FIX: main-pass shadow uploads now live here
+            glUniformMatrix4fv(lightSpaceMatrixLoc[s.slot], 1, GL_FALSE, glm::value_ptr(s.lightSpaceMatrix)); // FIX: slot, not light index
+            glUniform1i(shadowMapLoc[s.slot], 3 + s.slot);                       // FIX: moon on unit 3, torch on unit 4
+            glActiveTexture(GL_TEXTURE3 + s.slot);                               // FIX: each map on its own unit
+            glBindTexture(GL_TEXTURE_2D, s.depthMap);
+        }
+        glActiveTexture(GL_TEXTURE0);                                            // FIX: back to unit 0 so later binds don't hit 3/4
 
-    glUniform1i(lightCountLoc, count);
+        float moonUp = std::max(lights[1].position.y, 0.0f);
+        lights[1].strength = sun ? 1.0f * moonUp : 0.0f;
+        glUniform1f(ambient, sun ? 0.1f * moonUp : 0.0f);
+        glUniform1i(lightCountLoc, count);
+
 
     for (int i = 0; i < count; i++) {
         LightObj& light = lights[i];

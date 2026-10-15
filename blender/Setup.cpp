@@ -17,6 +17,7 @@
 #include "Scene.h"
 #include "Mirror.h"
 #include "DepthMap.h"
+#include "client.h"
 
 
 
@@ -31,11 +32,11 @@ void Setup() {
 	glEnable(GL_FRAMEBUFFER_SRGB);
 	glCullFace(GL_BACK);
 	glFrontFace(GL_CCW);
+	clientSetup();
 	stencilSetup();
 	glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 	glfwSetCursorPosCallback(window, mouse_callback);
 	buildShaderProgram();
-	shadowSetup();
 	backSetup();
 	mirrorSetup();
 	buildPauseProgram();
@@ -53,9 +54,14 @@ void Setup() {
 	loadOBJ("backdrop", "mountain.obj", "mountain_PNG16.png");
 	loadOBJ("mirror", "mirror.obj", "bludington.jpg");
 	loadOBJ("gun", "Untitled.obj");
+	loadOBJ("playerYou", "player.obj");
+	loadOBJ("playerNotYou", "player.obj");
+
 
 	loadScene();
-
+	shadowSetup();
+	buildShadowMaps();
+	std::cout << "shadow maps: " << shadows.size() << std::endl;
 
 	
 

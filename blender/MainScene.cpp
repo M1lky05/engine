@@ -21,9 +21,15 @@
 #include "Mirror.h"
 #include "MainScene.h"
 #include "SkyBox.h"
-
+#include "client.h"
 
 void sceneLoop(SceneObject& obj) {
+    if (obj.meshName == "playerYou") obj.position = cameraPos;
+    if (obj.meshName == "playerNotYou") {
+        obj.position.x = px;
+        obj.position.y = py;
+        obj.position.z = pz;
+    }
     if (obj.meshName == "backdrop" || obj.meshName == "moon" || obj.meshName == "mirror") return;
 
     glm::mat4 model = glm::mat4(1.0f);

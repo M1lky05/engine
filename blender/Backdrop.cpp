@@ -80,7 +80,8 @@ void backSetup() {
 }
 
 double moonR() {
-    angle = gameTime * 0.05;
+    float startAngle = glm::radians(45.0f);
+    angle = startAngle + gameTime*0.000005;
 
     moonY = std::sin(angle);
     moonZ = -std::cos(angle);

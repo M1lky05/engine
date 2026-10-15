@@ -85,7 +85,7 @@ void mirrorLoop() {
 
 }
 double mirrorRotation() {
-	angle1 = gameTime * 0.000000000001;
+	angle1 = gameTime * 0.05;
 
 	mirrorZ = std::sin(angle1);
 	mirrorX = -std::cos(angle1);

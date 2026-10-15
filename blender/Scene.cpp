@@ -5,6 +5,8 @@
 #include <fstream>
 #include <iostream>
 #include "json.hpp"
+#include "DepthMap.h"
+
 using json = nlohmann::json;
 
 //struct SceneObject {
