@@ -10,6 +10,8 @@
 #include "Scene.h"
 #include "MainScene.h"
 #include "Mesh.h"
+#include <cmath>
+#include "client.h"
 
 const char* shadowVS = "#version 330 core\n"
 "layout(location = 0) in vec3 aPos;\n"
@@ -78,72 +80,84 @@ void shadowSetup() {
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-void buildShadowMaps() {                                // FIX: new - call after loadScene and after every L reload
-	for (DepthMap& s : shadows) glDeleteTextures(1, &s.depthMap);   // FIX: free old textures on reload
-	shadows.clear();                                    // FIX: start fresh so reloads don't stack duplicates
+void buildShadowMaps() {
+	for (DepthMap& s : shadows) glDeleteTextures(1, &s.depthMap);
+	shadows.clear();
 
-	int slot = 0;
-	for (int i = 0; i < (int)lights.size() && slot < 2; i++) {      // FIX: stop at 2 - shader only has 2 slots
-		if (lights[i].lightType != 2 && lights[i].lightType != 3) continue; // FIX: only torch and moon get maps
+	for (int i = 0; i < (int)lights.size() && i < 4; i++) {   // only the first 3 lights in the JSON
+		if (lights[i].lightType == 1) continue;                // the lantern never gets a map
 		DepthMap d;
 		d.depthMap = genny();
 		d.lightSpaceMatrix = glm::mat4(1.0f);
-		d.lightIndex = i;                               // FIX: remember which light this map is for
-		d.slot = (lights[i].lightType == 3) ? 0 : 1;    // FIX: shader expects moon in slot 0, torch in slot 1
+		d.index = i;                                           // slot = the light's own position
 		shadows.push_back(d);
-		slot++;
 	}
 }
 
 void shadowLoopMoon() {
-	glViewport(0, 0, SHADOW_WIDTH, SHADOW_HEIGHT);      // FIX: shared setup moved out of the branches
-	glBindFramebuffer(GL_FRAMEBUFFER, depthFBO);
-	glEnable(GL_DEPTH_TEST);
-	glDepthMask(GL_TRUE);
-	glDepthFunc(GL_LESS);
-	glUseProgram(shadowProgram);
+		glViewport(0, 0, SHADOW_WIDTH, SHADOW_HEIGHT);
+		glBindFramebuffer(GL_FRAMEBUFFER, depthFBO);
+		glEnable(GL_DEPTH_TEST);
+		glDepthMask(GL_TRUE);
+		glDepthFunc(GL_LESS);
+		glUseProgram(shadowProgram);
 
-	for (DepthMap& s : shadows) {
-		const LightObj& light = lights[s.lightIndex];   // FIX: was lights[i] - now uses the light this map belongs to
+		for (DepthMap& s : shadows) {
+			const LightObj& light = lights[s.index];
 
-		if (light.lightType == 3) {
-			glm::vec3 dir = light.position;
-			glm::vec3 eye = cameraPos + dir * 30.0f;
-			glm::mat4 v = glm::lookAt(eye, cameraPos, glm::vec3(0, 0, 1));
-			glm::mat4 p = glm::ortho(-20.0f, 20.0f, -20.0f, 20.0f, 1.0f, 60.0f);
-			s.lightSpaceMatrix = p * v;
+			if (light.lightType == 3) {
+				glm::vec3 dir = light.position;
+				glm::vec3 eye = cameraPos + dir * 30.0f;
+				glm::mat4 v = glm::lookAt(eye, cameraPos, glm::vec3(0, 0, 1));
+				glm::mat4 p = glm::ortho(-20.0f, 20.0f, -20.0f, 20.0f, 1.0f, 60.0f);
+				s.lightSpaceMatrix = p * v;
+			}
+			else {
+				// FIX: work out THIS light's aim, same rules as lightLoop, instead of cameraFront for all
+				glm::vec3 dir = cameraFront;                                   // torchYou
+				if (light.name == "torchNotYou") {
+					float y = glm::radians(yawNotMe);
+					float p = glm::radians(pitchNotMe);
+					dir = glm::vec3(cos(y) * cos(p), sin(p), sin(y) * cos(p));
+				}
+				if (light.hasDirection) {
+					float y = glm::radians(light.direction.x);                 // FIX: x = yaw
+					float p = glm::radians(light.direction.y);                 // FIX: y = pitch
+					dir = glm::vec3(cos(y) * cos(p), sin(p), sin(y) * cos(p));
+				}
+				dir = glm::normalize(dir);
+
+				// FIX: cameraUp breaks for a light pointing straight up/down (NaN) - pick a safe axis
+				glm::vec3 upAxis = (std::abs(dir.y) > 0.99f) ? glm::vec3(0, 0, 1) : glm::vec3(0, 1, 0);
+
+				glm::vec3 pos = light.position;
+				glm::mat4 v = glm::lookAt(pos, pos + dir, upAxis);
+				glm::mat4 p = glm::perspective(glm::radians(50.0f), 1.0f, 0.1f, 30.0f);
+				s.lightSpaceMatrix = p * v;
+			}
+
+			glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, s.depthMap, 0);
+			glClear(GL_DEPTH_BUFFER_BIT);
+			glUniformMatrix4fv(shadowLightSpaceLoc, 1, GL_FALSE, glm::value_ptr(s.lightSpaceMatrix));
+
+			for (SceneObject& obj : scene) {
+				if (obj.meshName == "backdrop" || obj.meshName == "moon" || obj.meshName == "mirror" || obj.meshName == "gun") continue;
+
+				auto it = meshCache.find(obj.meshName);
+				if (it == meshCache.end()) continue;
+				Mesh& mesh = it->second;
+
+				glm::mat4 model = glm::mat4(1.0f);
+				model = glm::translate(model, obj.position);
+				model = glm::rotate(model, glm::radians(obj.rotationY), glm::vec3(0, 1, 0));
+				model = glm::scale(model, obj.scale);
+				glUniformMatrix4fv(shadowModelLoc, 1, GL_FALSE, glm::value_ptr(model));
+
+				glBindVertexArray(mesh.vao);
+				glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, 0);
+			}
 		}
-		else {                                          // FIX: branches now only differ in the matrix maths
-			glm::vec3 pos = light.position;
-			glm::mat4 v = glm::lookAt(pos, pos + cameraFront, cameraUp);
-			glm::mat4 p = glm::perspective(glm::radians(50.0f), 1.0f, 0.1f, 30.0f);
-			s.lightSpaceMatrix = p * v;
-		}
 
-		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, s.depthMap, 0); // FIX: attach THIS light's map each pass
-		glClear(GL_DEPTH_BUFFER_BIT);                   // FIX: clears the map just attached, not the previous one
-		glUniformMatrix4fv(shadowLightSpaceLoc, 1, GL_FALSE, glm::value_ptr(s.lightSpaceMatrix));
-
-		for (SceneObject& obj : scene) {
-			if (obj.meshName == "backdrop" || obj.meshName == "moon" || obj.meshName == "mirror" || obj.meshName == "gun") continue;
-
-			auto it = meshCache.find(obj.meshName);
-			if (it == meshCache.end()) continue;
-			Mesh& mesh = it->second;
-
-			glm::mat4 model = glm::mat4(1.0f);
-			model = glm::translate(model, obj.position);
-			model = glm::rotate(model, glm::radians(obj.rotationY), glm::vec3(0, 1, 0));
-			model = glm::scale(model, obj.scale);
-			glUniformMatrix4fv(shadowModelLoc, 1, GL_FALSE, glm::value_ptr(model));
-
-			glBindVertexArray(mesh.vao);
-			glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, 0);
-		}
-
-		// FIX: removed main-pass uploads from here - shadowProgram was bound so they went nowhere
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+		glViewport(0, 0, 800, 600);
 	}
-
-	glBindFramebuffer(GL_FRAMEBUFFER, 0);
-	glViewport(0, 0, 800, 600);
-}

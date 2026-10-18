@@ -46,7 +46,7 @@ void Input() {
         lantern = !lantern;
     }
     tWasDown = tIsDown;
-    lantern == false ? lights[0].strength = 10.0f : lights[0].strength = 0.0f;
+    lantern == false ? lights[4].strength = 10.0f : lights[4].strength = 0.0f;
 
     static bool fWasDown = false;
     bool fIsDown = glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS;
@@ -55,7 +55,7 @@ void Input() {
     }
     fWasDown = fIsDown;
     flash == false ? flashSend = 0.0f : flashSend = 1.0f;
-    flash == false ? lights[2].strength = 0.0f : lights[2].strength = 1.0f;
+    flash == false ? lights[1].strength = 0.0f : lights[1].strength = 1.0f;
 
 
     static bool lWasDown = false;
@@ -64,6 +64,9 @@ void Input() {
         scene.clear();
         lights.clear();
         loadScene();
+        shadows.clear();
+        buildShadowMaps();
+
     }
     lWasDown = lIsDown;
 

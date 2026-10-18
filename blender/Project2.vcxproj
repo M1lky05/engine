@@ -144,6 +144,7 @@
     <ClCompile Include="DepthMap.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Librarys\glad.c" />
+    <ClCompile Include="Lights.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MainScene.cpp" />
     <ClCompile Include="Mesh.cpp" />
@@ -166,6 +167,7 @@
     <ClInclude Include="client.h" />
     <ClInclude Include="DepthMap.h" />
     <ClInclude Include="Input.h" />
+    <ClInclude Include="Lights.h" />
     <ClInclude Include="MainScene.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="MeshLoader.h" />

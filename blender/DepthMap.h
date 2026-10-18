@@ -5,9 +5,8 @@
 
 struct DepthMap {
 	unsigned int depthMap;
-	glm::mat4 lightSpaceMatrix;
-	int lightIndex;                     
-	int slot;                          
+	glm::mat4 lightSpaceMatrix;      
+	int index;
 };
 
 extern std::vector<DepthMap> shadows;

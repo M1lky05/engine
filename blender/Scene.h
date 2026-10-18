@@ -19,7 +19,8 @@ struct LightObj {
     glm::vec3 colour;
     float strength;
     int lightType;
-
+    glm::vec2 direction;
+    bool hasDirection;
 };
 
 extern std::vector<SceneObject> scene;

@@ -14,11 +14,11 @@ const char* vertSrc = "#version 330 core\n"
 "out vec3 fragNormal;\n"
 "out vec2 texCoords;\n"
 "out vec3 FragPos;\n"
-"out vec4 FragPosLightSpace[2];\n"
+"out vec4 FragPosLightSpace[4];\n"
 "uniform mat4 model;\n"
 "uniform mat4 view;\n"
 "uniform mat4 projection;\n"
-"uniform mat4 lightSpaceMatrix[2];\n"
+"uniform mat4 lightSpaceMatrix[4];\n"
 "void main()\n"
 "{\n"
 "    FragPos = vec3(model * vec4(aPos, 1.0));\n"
@@ -27,13 +27,15 @@ const char* vertSrc = "#version 330 core\n"
 "    texCoords = texCoord;\n"
 "    FragPosLightSpace[0] = lightSpaceMatrix[0] * vec4(FragPos, 1.0);\n"
 "    FragPosLightSpace[1] = lightSpaceMatrix[1] * vec4(FragPos, 1.0);\n"
+"    FragPosLightSpace[2] = lightSpaceMatrix[2] * vec4(FragPos, 1.0);\n"
+"    FragPosLightSpace[3] = lightSpaceMatrix[3] * vec4(FragPos, 1.0);\n"
 "}\0";
 
 const char* fragSrc = "#version 330 core\n"
 "in vec3 fragNormal;\n"
 "in vec2 texCoords;\n"
 "in vec3 FragPos;\n"
-"in vec4 FragPosLightSpace[2];\n"
+"in vec4 FragPosLightSpace[4];\n"
 "out vec4 FragColor;\n"
 "uniform sampler2D diffuseMap;\n"
 "uniform sampler2D specMap;\n"
@@ -45,7 +47,7 @@ const char* fragSrc = "#version 330 core\n"
 "uniform float outcutOff[10];\n"
 "uniform float reflectivity;\n"
 "uniform samplerCube cubemap;\n"
-"uniform sampler2D shadowMap[2];\n"
+"uniform sampler2D shadowMap[4];\n"
 "uniform int lightType[10];\n"
 "uniform float ambient;\n"
 "uniform int lightCount;\n"
@@ -70,8 +72,10 @@ const char* fragSrc = "#version 330 core\n"
 "}\n"
 "void main()\n"
 "{\n"
-"float shadowMoon = ShadowCalculation(FragPosLightSpace[0], shadowMap[0]);\n"
-"float shadowTorch = ShadowCalculation(FragPosLightSpace[1], shadowMap[1]);\n"
+"float s0 = ShadowCalculation(FragPosLightSpace[0], shadowMap[0]);\n"
+"float s1 = ShadowCalculation(FragPosLightSpace[1], shadowMap[1]);\n"
+"float s2 = ShadowCalculation(FragPosLightSpace[2], shadowMap[2]);\n"
+"float s3 = ShadowCalculation(FragPosLightSpace[3], shadowMap[3]);\n"
 "    vec3 norm = normalize(fragNormal);\n"
 "    vec3 viewDir = normalize(viewPos - FragPos);\n"
 "    vec3 R = reflect(-viewDir, normalize(fragNormal));\n"
@@ -115,8 +119,12 @@ const char* fragSrc = "#version 330 core\n"
 "        float spec = pow(max(dot(norm, halfway), 0.0), 32.0);\n"
 "vec3 ligcolgam = pow(lightColour[i], vec3(2.2));\n"
 "        float shadowFactor = 1.0;\n"                                  // FIX: default = no shadow (lantern, point lights)
-"        if (lightType[i] == 3) shadowFactor = 1.0 - shadowMoon;\n"   // FIX: moon uses slot 0
-"        if (lightType[i] == 2) shadowFactor = 1.0 - shadowTorch;\n"  // FIX: torch now uses its map too
+"        if (lightType[i] != 1) {\n"
+"            if (i == 0) shadowFactor = 1.0 - s0;\n"
+"            if (i == 1) shadowFactor = 1.0 - s1;\n"
+"            if (i == 2) shadowFactor = 1.0 - s2;\n"
+"            if (i == 3) shadowFactor = 1.0 - s3;\n"
+"        }\n" // FIX: torch now uses its map too
 "        lighting += ligcolgam * (0.7 * lit + specStrength * spec * specMask) * lightAtten * intensity * shadowFactor;\n"
 "    }\n"
 "       vec3 reflected = texture(cubemap, R).rgb;\n"
@@ -131,7 +139,7 @@ const char* fragSrc = "#version 330 core\n"
 
 glm::mat4 projection;
 unsigned int shaderProgram;
-int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity, shadowMapLoc[2], lightSpaceMatrixLoc[2];
+int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity, shadowMapLoc[4], lightSpaceMatrixLoc[4];
 int viewPos;
 int specStrength;
 int lightPosLoc[10], lightColourLoc[10], lightCountLoc, lightTypeLoc[10], meep;
@@ -208,7 +216,7 @@ void buildShaderProgram() {
     }
     lightCountLoc = glGetUniformLocation(shaderProgram, "lightCount");
 
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 4; i++) {
         char name[32];
         sprintf_s(name, "lightSpaceMatrix[%d]", i);
         lightSpaceMatrixLoc[i] = glGetUniformLocation(shaderProgram, name);
