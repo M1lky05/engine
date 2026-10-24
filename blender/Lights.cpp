@@ -30,7 +30,7 @@ void lightLoop() {
 
     // FIX: set positions by name/type, and BEFORE the shadow pass
     for (LightObj& light : lights) {
-        if (light.name == "lantern") light.position = cameraPos;
+        //if (light.name == "lantern") light.position = cameraPos;
         if (light.lightType == 3) {
             light.position = glm::normalize(heheheha);
             light.strength = sun ? 1.0f * moonUp : 0.0f;
@@ -42,7 +42,8 @@ void lightLoop() {
         }
     }
 
-    shadowLoopMoon();
+    shadowLoop();
+    shadowLoopPoint();
 
     glUseProgram(shaderProgram);
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
@@ -81,4 +82,16 @@ void lightLoop() {
         glUniform1f(cutOff[i], glm::cos(glm::radians(10.0f)));
         glUniform1f(outcutOff[i], glm::cos(glm::radians(23.0f)));
     }
+
+    for (DepthMapPoint& s : shadowsPoint) {
+        const LightObj& light = lights[s.index];
+
+        glUniform1i(pointCube, 7);
+        glActiveTexture(GL_TEXTURE7);
+        glBindTexture(GL_TEXTURE_CUBE_MAP, s.depthMap);
+        glUniform1f(pointFarPlaneLoc, 10.0f);          // same value as farPlane in shadowLoopPoint
+        glUniform1i(pointShadowLightLoc, s.index);
+        glUniform3fv(pointPos, 1, glm::value_ptr(light.position));
+    }
+    glActiveTexture(GL_TEXTURE0);
 }

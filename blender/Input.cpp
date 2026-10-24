@@ -66,6 +66,7 @@ void Input() {
         loadScene();
         shadows.clear();
         buildShadowMaps();
+        buildPointShadowMaps();
 
     }
     lWasDown = lIsDown;

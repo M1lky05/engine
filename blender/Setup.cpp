@@ -60,7 +60,11 @@ void Setup() {
 
 	loadScene();
 	shadowSetup();
+	shadowPointSetup();
 	buildShadowMaps();
+	buildPointShadowMaps();
+	shadowLoop();
+	shadowLoopPoint();
 	std::cout << "shadow maps: " << shadows.size() << std::endl;
 
 	

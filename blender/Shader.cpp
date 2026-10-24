@@ -43,11 +43,15 @@ const char* fragSrc = "#version 330 core\n"
 "uniform vec3 lightPos[10];\n"
 "uniform vec3 lightColour[10];\n"
 "uniform vec3 direction[10];\n"
+"uniform vec3 pointPos;\n"
 "uniform float cutOff[10];\n"
 "uniform float outcutOff[10];\n"
 "uniform float reflectivity;\n"
+"uniform float pointLocFarPlane;\n"
+"uniform int pointLoc;\n"
 "uniform samplerCube cubemap;\n"
 "uniform sampler2D shadowMap[4];\n"
+"uniform samplerCube pointShadow;\n"
 "uniform int lightType[10];\n"
 "uniform float ambient;\n"
 "uniform int lightCount;\n"
@@ -70,12 +74,23 @@ const char* fragSrc = "#version 330 core\n"
 "        }\n"
 "    return shadow / 9.0;\n"
 "}\n"
+"float ShadowCalculationPoint(vec3 fragPos, samplerCube map)\n"
+"{\n"
+"   vec3 fragToLight = fragPos - pointPos;\n"
+"   float closestDepth = texture(map, fragToLight).r;\n"
+"closestDepth *= pointLocFarPlane;\n"
+"float currentDepth = length(fragToLight);\n"
+"float bias = 0.05;\n"
+"float shadow = currentDepth -  bias > closestDepth ? 1.0 : 0.0;\n"
+"return shadow;\n"
+"}\n"
 "void main()\n"
 "{\n"
 "float s0 = ShadowCalculation(FragPosLightSpace[0], shadowMap[0]);\n"
 "float s1 = ShadowCalculation(FragPosLightSpace[1], shadowMap[1]);\n"
 "float s2 = ShadowCalculation(FragPosLightSpace[2], shadowMap[2]);\n"
 "float s3 = ShadowCalculation(FragPosLightSpace[3], shadowMap[3]);\n"
+"float sp0 = ShadowCalculationPoint(FragPos, pointShadow);\n"
 "    vec3 norm = normalize(fragNormal);\n"
 "    vec3 viewDir = normalize(viewPos - FragPos);\n"
 "    vec3 R = reflect(-viewDir, normalize(fragNormal));\n"
@@ -119,12 +134,11 @@ const char* fragSrc = "#version 330 core\n"
 "        float spec = pow(max(dot(norm, halfway), 0.0), 32.0);\n"
 "vec3 ligcolgam = pow(lightColour[i], vec3(2.2));\n"
 "        float shadowFactor = 1.0;\n"                                  // FIX: default = no shadow (lantern, point lights)
-"        if (lightType[i] != 1) {\n"
 "            if (i == 0) shadowFactor = 1.0 - s0;\n"
 "            if (i == 1) shadowFactor = 1.0 - s1;\n"
 "            if (i == 2) shadowFactor = 1.0 - s2;\n"
 "            if (i == 3) shadowFactor = 1.0 - s3;\n"
-"        }\n" // FIX: torch now uses its map too
+"            if (i == pointLoc) shadowFactor = 1.0 - sp0;\n"
 "        lighting += ligcolgam * (0.7 * lit + specStrength * spec * specMask) * lightAtten * intensity * shadowFactor;\n"
 "    }\n"
 "       vec3 reflected = texture(cubemap, R).rgb;\n"
@@ -139,7 +153,7 @@ const char* fragSrc = "#version 330 core\n"
 
 glm::mat4 projection;
 unsigned int shaderProgram;
-int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity, shadowMapLoc[4], lightSpaceMatrixLoc[4];
+int modelLoc, viewLoc, projLoc, tintLoc, diffuseLoc, specMap, directionT[10], cutOff[10], outcutOff[10], ambient, samplerCube, reflectivity, shadowMapLoc[4], lightSpaceMatrixLoc[4], pointCube, pointFarPlaneLoc, pointShadowLightLoc, pointPos;
 int viewPos;
 int specStrength;
 int lightPosLoc[10], lightColourLoc[10], lightCountLoc, lightTypeLoc[10], meep;
@@ -197,7 +211,10 @@ void buildShaderProgram() {
     ambient = glGetUniformLocation(shaderProgram, "ambient");
     samplerCube = glGetUniformLocation(shaderProgram, "cubemap");
     reflectivity = glGetUniformLocation(shaderProgram, "reflectivity");
-
+    pointCube = glGetUniformLocation(shaderProgram, "pointShadow");
+    pointFarPlaneLoc = glGetUniformLocation(shaderProgram, "pointLocFarPlane");
+    pointShadowLightLoc = glGetUniformLocation(shaderProgram, "pointLoc");
+    pointPos = glGetUniformLocation(shaderProgram, "pointPos");
 
     for (int i = 0; i < 10; i++) {
         char name[32];
