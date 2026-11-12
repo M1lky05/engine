@@ -1,25 +1,35 @@
 {
-    "objects": [
-        { "mesh": "cube",     "position": [-2, 0, 0],       "rotationY": 0,  "scale": [1, 1, 1],          "tint": [0.8, 0.3, 0.3], "specular": 0.1,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "floor",    "position": [0, -1, 0],       "rotationY": 30, "scale": [1, 1, 1],          "tint": [1.0, 1.0, 1.0], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "cube",     "position": [3, 0, 0],        "rotationY": 60, "scale": [1, 1, 1],          "tint": [0.5, 0.5, 0.5], "specular": 1.0,  "outlined": false, "reflectivity": 1.0 },
-        { "mesh": "person",   "position": [10, -0.85, 13],  "rotationY": 60, "scale": [0.25, 0.25, 0.25], "tint": [1.0, 1.0, 1.0], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "light",    "position": [2, 1, -6],     "rotationY": 60, "scale": [0.25, 0.25, 0.25], "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "blud",     "position": [0, 1, -10],      "rotationY": 60, "scale": [2, 2, 2],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "bube",     "position": [5, 1, 5],        "rotationY": 60, "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 10.0, "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "moon",     "position": [0, 0, 0],        "rotationY": 0,  "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "mirror",   "position": [1, 1, 7],        "rotationY": 90, "scale": [1, 2, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "gun",      "position": [0, 1, -5],        "rotationY": 90, "scale": [0.1, 0.1, 0.1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 1.0 },
-        { "mesh": "playerYou",      "position": [-5, -0.25, 5],        "rotationY": 90, "scale": [0.4, 0.4, 0.4],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 },
-        { "mesh": "playerNotYou",      "position": [0, -0.25, 0],        "rotationY": 90, "scale": [0.4, 0.4, 0.4],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0 }
+"objects": [
+    { "mesh": "cube",         "position": [-2, 0, 0],       "rotationY": 0,   "scale": [1, 1, 1],          "tint": [0.8, 0.3, 0.3], "specular": 0.1,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "floor",        "position": [0, -1, 0],       "rotationY": 30,  "scale": [1, 1, 1],          "tint": [1.0, 1.0, 1.0], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "cube",         "position": [3, 0, 0],        "rotationY": 60,  "scale": [1, 1, 1],          "tint": [0.5, 0.5, 0.5], "specular": 1.0,  "outlined": false, "reflectivity": 1.0, "heightScale": 0.0 },
+    { "mesh": "person",       "position": [10, -0.85, 13],  "rotationY": 60,  "scale": [0.25, 0.25, 0.25], "tint": [1.0, 1.0, 1.0], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "light",        "position": [2, 1, -6],       "rotationY": 60,  "scale": [0.25, 0.25, 0.25], "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "blud",         "position": [0, 1, -10],      "rotationY": 60,  "scale": [2, 2, 2],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "bube",         "position": [5, 1, 5],        "rotationY": 60,  "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 10.0, "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "moon",         "position": [0, 0, 0],        "rotationY": 0,   "scale": [1, 1, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "mirror",       "position": [1, 1, 7],        "rotationY": 90,  "scale": [1, 2, 1],          "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "gun",          "position": [0, 1, -5],       "rotationY": 90,  "scale": [0.1, 0.1, 0.1],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "playerYou",    "position": [-5, -0.25, 5],   "rotationY": 90,  "scale": [0.4, 0.4, 0.4],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "playerNotYou", "position": [0, -0.25, 0],    "rotationY": 90,  "scale": [0.4, 0.4, 0.4],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "brickWall",    "position": [-3, 0.3, -5],    "rotationY": -85, "scale": [0.4, 0.4, 0.4],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "gunStill",     "position": [2, 0.3, -5],     "rotationY": -20, "scale": [1.1, 1.1, 1.1],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "woman1",       "position": [2, 0.25, 7],     "rotationY": -20, "scale": [1.1, 1.1, 1.1],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "woman2",       "position": [0, -0.25, 7],    "rotationY": -180, "scale": [0.3, 0.3, 0.3],   "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "mapTest",      "position": [-5, 0.25, -5],   "rotationY": -20, "scale": [1.1, 1.1, 1.1],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.0 },
+    { "mesh": "mapTest3",     "position": [-5, 0.25, 5],    "rotationY": 100, "scale": [1.1, 1.1, 1.1],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.1 },
+    { "mesh": "mapTest4",     "position": [-2, 0.25, 4.5],    "rotationY": 100, "scale": [1.1, 1.1, 1.1],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.5 },
+    { "mesh": "tunnel",     "position": [-17, -0.8, 4.5],    "rotationY": 30, "scale": [2.0, 2.0, 2.0],    "tint": [1.0, 0.8, 0.8], "specular": 0.0,  "outlined": false, "reflectivity": 0.0, "heightScale": 0.5 }
 
-    ],
+],
 "lights": [
     { "name": "moon",         "position": [0, 1, 0], "colour": [0.6, 0.7, 1.0], "strength": 1.0,   "type": 3, "hasDirection": false },
     { "name": "torchYou",     "position": [0, 0, 0], "colour": [1.0, 1.0, 1.0], "strength": 1.001, "type": 2, "hasDirection": false },
     { "name": "torchNotYou",  "position": [1, 0, 1], "colour": [1.0, 1.0, 1.0], "strength": 1.002, "type": 2, "hasDirection": false},
-    { "name": "sus",  "position": [2, 1, -6], "colour": [1.0, 1.0, 1.0], "strength": 2.0, "type": 2, "direction": [-90, -20], "hasDirection": true },
-    { "name": "lantern",      "position": [0.75, 2, -5], "colour": [1.0, 0.55, 0.2], "strength": 1.0,   "type": 1, "hasDirection": false }
+    { "name": "sus",  "position": [3, 0.75, 0], "colour": [1.0, 1.0, 1.0], "strength": 2.0, "type": 2, "direction": [-90, -20], "hasDirection": true },
+    { "name": "lantern",      "position": [-9, 0.5, 17], "colour": [1.0, 0.55, 0.2], "strength": 1000.0,   "type": 1, "hasDirection": false },
+    { "name": "sus2",  "position": [-11, 0.75, 11], "colour": [0.0, 0.0, 1.0], "strength": 2.0, "type": 2, "direction": [-175, -20], "hasDirection": true },
+    { "name": "sus2",  "position": [-17, 0.75, 8], "colour": [1.0, 0.0, 0.0], "strength": 2.0, "type": 2, "direction": [0, -20], "hasDirection": true }
 
 ]
 }

@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 #include "Setup.h"
+extern float lanternStength, torchStrength;
+
 struct SceneObject {
     std::string meshName;
     glm::vec3 position;
@@ -12,6 +14,7 @@ struct SceneObject {
     float specularStrength;
     bool outlined;
     float reflectivity = 0.0f;
+    float heightScale = 0.0f;
 };
 struct LightObj {
     std::string name;
@@ -22,9 +25,16 @@ struct LightObj {
     glm::vec2 direction;
     bool hasDirection;
 };
+struct LightMesh {
+    std::string name;
+    glm::vec3 position;
+    glm::vec3 colour;
+    int lightType;
+};
 
 extern std::vector<SceneObject> scene;
 extern std::vector<LightObj> lights;
+extern std::vector<LightMesh> lightsMesh;
 
 
 void loadScene();

@@ -10,6 +10,9 @@ struct Mesh {
     int indexCount = 0;
     unsigned int textureID = 0;
     unsigned int specID = 0;
+    unsigned int mapID = 0;
+    unsigned int parMapID = 0;
+
 };
 
 extern std::map<std::string, Mesh> meshCache;

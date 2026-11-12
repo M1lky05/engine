@@ -27,6 +27,9 @@ using json = nlohmann::json;
 //};
 std::vector<SceneObject> scene;
 std::vector<LightObj> lights;
+std::vector<LightMesh> lightsMesh;
+
+float lanternStength, torchStrength;
 
 void loadScene() {
 
@@ -46,8 +49,9 @@ void loadScene() {
         float reflect = objects["specular"];
         bool outline = objects["outlined"];
         float refelct2 = objects["reflectivity"];
+        float heightScale = objects.value("heightScale", 0.0f);
 
-        scene.push_back({ name, position, rotation, scale, tint, reflect, outline, refelct2 });
+        scene.push_back({ name, position, rotation, scale, tint, reflect, outline, refelct2, heightScale});
     }
     for (const auto& l : data["lights"]) {
         std::string name = l["name"];
@@ -59,7 +63,10 @@ void loadScene() {
         float strength = l["strength"];
         int lightType = l["type"];
 
+        if (name == "torchYou") torchStrength = strength;
+        if (name == "lantern") lanternStength = strength;
         lights.push_back({ name, position, colour, strength, lightType, direction, hasDirection });
+        lightsMesh.push_back({ name, position, colour, lightType });
     }
 
 }
@@ -84,5 +91,12 @@ void loadScene() {
 //    {glm::vec3(0.0f, 1.0f, 0.0f), glm::vec3(0.6f, 0.7f, 1.0f), 0.1f, 3},
 //    {glm::vec3(cameraPos), glm::vec3(1.0f, 1.0f, 1.0f), 0.01f, 2},
 //
+//};
+
+//struct LightMesh {
+//    std::string name;
+//    glm::vec3 position;
+//    glm::vec3 colour;
+//    glm::vec3 scale = glm::vec3(1.0f, 1.0f, 1.0f);
 //};
 

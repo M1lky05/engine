@@ -78,6 +78,12 @@
     <ClCompile Include="Lights.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ShaderLoad.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hdr.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stb_image.h">
@@ -143,11 +149,25 @@
     <ClInclude Include="Lights.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ShaderLoad.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="hdr.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="level.json" />
     <None Include="items\Untitled.glb" />
     <None Include="server.py" />
+    <None Include="mainVert.vert" />
+    <None Include="mainFrag.frag" />
+    <None Include="hdrVert.vert" />
+    <None Include="hdrFrag.frag" />
+    <None Include="lightMesh.vert" />
+    <None Include="lightMesh.frag" />
+    <None Include="blurFrag.frag" />
+    <None Include="blurVert.vert" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Text.txt" />
@@ -166,6 +186,10 @@
     <Object Include="items\testSky.obj" />
     <Object Include="items\Untitled.obj" />
     <Object Include="items\player.obj" />
+    <Object Include="items\womanMuchTriangles.obj" />
+    <Object Include="items\womanLessTriangles.obj" />
+    <Object Include="items\norMapTest.obj" />
+    <Object Include="items\womanAvgTriangles.obj" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="items\9078.jpg">
@@ -241,6 +265,54 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="items\floor.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\brickwall.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\normalMapping.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\Material_44_baseColor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\Material_44_normal.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\material_0_baseColor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\None_baseColor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\None_normal.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\tripo_mat_5f1c46cf_baseColor.jpeg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\womrehen.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\bricks2.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\bricks2_disp.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\bricks2_normal.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\toy_box_disp.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\toy_box_normal.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\wood.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="items\Wall_Inside_co_normal.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

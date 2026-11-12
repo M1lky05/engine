@@ -142,6 +142,7 @@
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="client.cpp" />
     <ClCompile Include="DepthMap.cpp" />
+    <ClCompile Include="hdr.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Librarys\glad.c" />
     <ClCompile Include="Lights.cpp" />
@@ -155,6 +156,7 @@
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Setup.cpp" />
     <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="ShaderLoad.cpp" />
     <ClCompile Include="SkyBox.cpp" />
     <ClCompile Include="StencilTesting.cpp" />
     <ClCompile Include="Texture.cpp" />
@@ -166,6 +168,7 @@
     <ClInclude Include="Camera.h" />
     <ClInclude Include="client.h" />
     <ClInclude Include="DepthMap.h" />
+    <ClInclude Include="hdr.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Lights.h" />
     <ClInclude Include="MainScene.h" />
@@ -177,6 +180,7 @@
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Setup.h" />
     <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShaderLoad.h" />
     <ClInclude Include="SkyBox.h" />
     <ClInclude Include="StencilTesting.h" />
     <ClInclude Include="Texture.h" />
@@ -184,8 +188,16 @@
     <ClInclude Include="stb_image.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="blurFrag.frag" />
+    <None Include="blurVert.vert" />
+    <None Include="hdrFrag.frag" />
+    <None Include="hdrVert.vert" />
     <None Include="items\Untitled.glb" />
     <None Include="level.json" />
+    <None Include="lightMesh.frag" />
+    <None Include="lightMesh.vert" />
+    <None Include="mainFrag.frag" />
+    <None Include="mainVert.vert" />
     <None Include="server.py" />
   </ItemGroup>
   <ItemGroup>
@@ -246,6 +258,12 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </Object>
+    <Object Include="items\norMapTest.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </Object>
     <Object Include="items\person.obj">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
@@ -270,6 +288,24 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </Object>
+    <Object Include="items\womanAvgTriangles.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </Object>
+    <Object Include="items\womanLessTriangles.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </Object>
+    <Object Include="items\womanMuchTriangles.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </Object>
   </ItemGroup>
   <ItemGroup>
     <Image Include="items\9078.jpg" />
@@ -289,14 +325,30 @@
     <Image Include="items\bludington.jpg" />
     <Image Include="items\bludington.png" />
     <Image Include="items\brick.jpg" />
+    <Image Include="items\bricks2.jpg" />
+    <Image Include="items\bricks2_disp.jpg" />
+    <Image Include="items\bricks2_normal.jpg" />
+    <Image Include="items\brickwall.jpg" />
     <Image Include="items\container2.png" />
     <Image Include="items\container2_specular.png" />
     <Image Include="items\floor.jpg" />
     <Image Include="items\grass.png" />
+    <Image Include="items\material_0_baseColor.png" />
+    <Image Include="items\Material_44_baseColor.png" />
+    <Image Include="items\Material_44_normal.png" />
     <Image Include="items\milkyway_sky.jpg" />
     <Image Include="items\moon1.png" />
     <Image Include="items\moon2.png" />
     <Image Include="items\mountain_PNG16.png" />
+    <Image Include="items\None_baseColor.png" />
+    <Image Include="items\None_normal.png" />
+    <Image Include="items\normalMapping.jpg" />
+    <Image Include="items\toy_box_disp.png" />
+    <Image Include="items\toy_box_normal.png" />
+    <Image Include="items\tripo_mat_5f1c46cf_baseColor.jpeg" />
+    <Image Include="items\Wall_Inside_co_normal.png" />
+    <Image Include="items\womrehen.png" />
+    <Image Include="items\wood.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

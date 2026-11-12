@@ -22,6 +22,7 @@
 #include "MainScene.h"
 #include "SkyBox.h"
 #include "client.h"
+#include "hdr.h"
 
 void sceneLoop(SceneObject& obj) {
     if (obj.meshName == "playerYou") obj.position = cameraPos;
@@ -54,6 +55,7 @@ void sceneLoop(SceneObject& obj) {
         glUniform3fv(viewPos, 1, glm::value_ptr(cameraPos));
         glUniform1f(specStrength, obj.specularStrength);
         glUniform1f(reflectivity, obj.reflectivity);
+        glUniform1f(heightScale, obj.heightScale);
 
 
         if (obj.outlined) {
@@ -64,35 +66,22 @@ void sceneLoop(SceneObject& obj) {
             glStencilMask(0x00);
         }
 
-        if (obj.meshName == "floor") {
-            glUniform1i(meep, 100);
-
-            Mesh& mesh = meshCache[obj.meshName];
-            glActiveTexture(GL_TEXTURE0);
-            glBindTexture(GL_TEXTURE_2D, mesh.textureID);
-            glActiveTexture(GL_TEXTURE1);
-            glBindTexture(GL_TEXTURE_2D, mesh.specID);
-            glActiveTexture(GL_TEXTURE2);
-            glBindTexture(GL_TEXTURE_CUBE_MAP, current);
-            glUniform1i(diffuseLoc, 0);
-            glUniform1i(specMap, 1);
-            glUniform1i(samplerCube, 2);
-            glBindVertexArray(mesh.vao);
-            glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, 0);
-            glUniform1i(meep, 1);
-            return;
-        }
-
-
-
         Mesh& mesh = meshCache[obj.meshName];
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, mesh.textureID);
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, mesh.specID);
+        glActiveTexture(GL_TEXTURE2);
+        glBindTexture(GL_TEXTURE_CUBE_MAP, current); 
+        glActiveTexture(GL_TEXTURE8);
+        glBindTexture(GL_TEXTURE_2D, mesh.mapID);
+        glActiveTexture(GL_TEXTURE9);
+        glBindTexture(GL_TEXTURE_2D, mesh.parMapID);
         glUniform1i(diffuseLoc, 0);
         glUniform1i(specMap, 1);
+        glUniform1i(meep, obj.meshName == "floor" ? 100 : 1);
         glBindVertexArray(mesh.vao);
         glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, 0);
+        glActiveTexture(GL_TEXTURE0);
 
 }

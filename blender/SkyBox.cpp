@@ -30,7 +30,8 @@ const char* skyF1 = "#version 330 core\n"
 "uniform samplerCube cubemap;\n"
 "void main()\n"
 "{\n"
-"    FragColor = texture(cubemap, textureDir);\n"
+" vec4 thing = texture(cubemap, textureDir);\n"
+"    FragColor = vec4(pow(thing.rgb, vec3(1.0)), 1.0);\n"
 "}\0";
 
 unsigned int skybox, skytexture, skyvao, skyvbo;
@@ -64,7 +65,7 @@ float textureVert[] = {
      0.5f,  0.5f, -0.5f,
      0.5f, -0.5f, -0.5f,
      0.5f, -0.5f, -0.5f,
-     0.5f, -0.5f,  0.5f,
+     0.5f, -0.5f,  0.5f, 
      0.5f,  0.5f,  0.5f,
 
     -0.5f, -0.5f, -0.5f,
